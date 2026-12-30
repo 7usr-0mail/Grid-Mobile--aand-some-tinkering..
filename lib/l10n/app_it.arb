@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "L’ora di fine deve essere successiva all’inizio.",
   "contactsNameOptional": "NOME (FACOLTATIVO)",
   "contactsWindowNameHint": "es. Orario di lavoro",
-  "contactsSaveChanges": "Salva modifiche"
+  "contactsSaveChanges": "Salva modifiche",
+  "sessionReloginNoticeTitle": "Accedi di nuovo",
+  "sessionReloginNoticeBody": "Per sicurezza abbiamo cambiato il modo in cui viene salvata la tua sessione. Accedi di nuovo mentre sei online, così la condivisione della posizione può riprendere."
 }

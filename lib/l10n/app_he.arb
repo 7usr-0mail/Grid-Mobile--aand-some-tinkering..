@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "שעת הסיום חייבת להיות אחרי שעת ההתחלה.",
   "contactsNameOptional": "שם (אופציונלי)",
   "contactsWindowNameHint": "לדוגמה: שעות עבודה",
-  "contactsSaveChanges": "שמירת השינויים"
+  "contactsSaveChanges": "שמירת השינויים",
+  "sessionReloginNoticeTitle": "היכנס שוב",
+  "sessionReloginNoticeBody": "מטעמי אבטחה שינינו את אופן האחסון של ההתחברות שלך. היכנס שוב כשאתה מחובר לאינטרנט, כדי שהשיתוף של המיקום יחזור לפעול."
 }

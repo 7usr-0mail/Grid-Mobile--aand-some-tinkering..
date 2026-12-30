@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Giờ kết thúc phải sau giờ bắt đầu.",
   "contactsNameOptional": "TÊN (KHÔNG BẮT BUỘC)",
   "contactsWindowNameHint": "ví dụ: Giờ làm việc",
-  "contactsSaveChanges": "Lưu thay đổi"
+  "contactsSaveChanges": "Lưu thay đổi",
+  "sessionReloginNoticeTitle": "Vui lòng đăng nhập lại",
+  "sessionReloginNoticeBody": "Vì lý do bảo mật, chúng tôi đã thay đổi cách lưu phiên đăng nhập của bạn. Hãy đăng nhập lại khi có mạng để tiếp tục chia sẻ vị trí."
 }

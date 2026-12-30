@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "結束時間必須晚於開始時間。",
   "contactsNameOptional": "名稱（選填）",
   "contactsWindowNameHint": "例如：上班時間",
-  "contactsSaveChanges": "儲存變更"
+  "contactsSaveChanges": "儲存變更",
+  "sessionReloginNoticeTitle": "請重新登入",
+  "sessionReloginNoticeBody": "基於安全考量，我們已變更工作階段的儲存方式。請在連線狀態下重新登入，以恢復位置分享。"
 }

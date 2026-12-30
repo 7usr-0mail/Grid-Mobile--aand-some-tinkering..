@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "La hora de fin debe ser posterior a la de inicio.",
   "contactsNameOptional": "NOMBRE (OPCIONAL)",
   "contactsWindowNameHint": "p. ej., Horario laboral",
-  "contactsSaveChanges": "Guardar cambios"
+  "contactsSaveChanges": "Guardar cambios",
+  "sessionReloginNoticeTitle": "Vuelve a iniciar sesión",
+  "sessionReloginNoticeBody": "Por seguridad, cambiamos la forma en que se guarda tu sesión. Inicia sesión de nuevo con conexión a internet para reanudar el uso compartido de ubicación."
 }

@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Koniec musi być po początku.",
   "contactsNameOptional": "NAZWA (OPCJONALNIE)",
   "contactsWindowNameHint": "np. Godziny pracy",
-  "contactsSaveChanges": "Zapisz zmiany"
+  "contactsSaveChanges": "Zapisz zmiany",
+  "sessionReloginNoticeTitle": "Zaloguj się ponownie",
+  "sessionReloginNoticeBody": "Ze względów bezpieczeństwa zmieniliśmy sposób przechowywania sesji. Zaloguj się ponownie, będąc online, aby udostępnianie lokalizacji mogło wznowić działanie."
 }

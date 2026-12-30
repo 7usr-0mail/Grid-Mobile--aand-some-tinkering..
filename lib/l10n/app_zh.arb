@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "结束时间必须晚于开始时间。",
   "contactsNameOptional": "名称（可选）",
   "contactsWindowNameHint": "例如：工作时间",
-  "contactsSaveChanges": "保存更改"
+  "contactsSaveChanges": "保存更改",
+  "sessionReloginNoticeTitle": "请重新登录",
+  "sessionReloginNoticeBody": "出于安全考虑，我们更改了会话的存储方式。请在联网状态下重新登录，以恢复位置共享。"
 }

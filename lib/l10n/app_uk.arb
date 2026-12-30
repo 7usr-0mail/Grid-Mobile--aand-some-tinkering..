@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Час завершення має бути пізніше за початок.",
   "contactsNameOptional": "НАЗВА (НЕОБОВ’ЯЗКОВО)",
   "contactsWindowNameHint": "напр. Робочі години",
-  "contactsSaveChanges": "Зберегти зміни"
+  "contactsSaveChanges": "Зберегти зміни",
+  "sessionReloginNoticeTitle": "Увійдіть знову",
+  "sessionReloginNoticeBody": "Із міркувань безпеки ми змінили спосіб зберігання вашої сесії. Увійдіть знову, перебуваючи в мережі, щоб відновити передачу місцезнаходження."
 }

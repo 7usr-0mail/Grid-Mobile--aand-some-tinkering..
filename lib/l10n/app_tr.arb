@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Bitiş saati başlangıçtan sonra olmalıdır.",
   "contactsNameOptional": "AD (İSTEĞE BAĞLI)",
   "contactsWindowNameHint": "ör. Çalışma saatleri",
-  "contactsSaveChanges": "Değişiklikleri kaydet"
+  "contactsSaveChanges": "Değişiklikleri kaydet",
+  "sessionReloginNoticeTitle": "Lütfen tekrar giriş yap",
+  "sessionReloginNoticeBody": "Güvenlik nedeniyle oturumunun saklanma biçimini değiştirdik. Konum paylaşımının devam edebilmesi için internete bağlıyken tekrar giriş yap."
 }

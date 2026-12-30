@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:grid_frontend/services/backwards_compatibility_service.dart';
 import 'package:grid_frontend/services/session_token_store.dart';
+import 'package:grid_frontend/services/in_app_notifier.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -151,6 +152,17 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       } catch (e) {
         print('Token is invalid or session expired: $e');
       }
+    }
+
+    // One-time notice after the forced sign-out (see SessionTokenStore).
+    if (prefs.getBool(SessionTokenStore.reloginNoticeFlag) ?? false) {
+      await prefs.remove(SessionTokenStore.reloginNoticeFlag);
+      InAppNotifier.instance.show(
+        title: context.l10n.sessionReloginNoticeTitle,
+        message: context.l10n.sessionReloginNoticeBody,
+        variant: InAppNotificationVariant.info,
+        duration: const Duration(seconds: 12),
+      );
     }
 
     // If token is null or invalid, go to welcome screen

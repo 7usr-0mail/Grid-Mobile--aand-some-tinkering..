@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "يجب أن يكون وقت الانتهاء بعد وقت البدء.",
   "contactsNameOptional": "الاسم (اختياري)",
   "contactsWindowNameHint": "مثل ساعات العمل",
-  "contactsSaveChanges": "حفظ التغييرات"
+  "contactsSaveChanges": "حفظ التغييرات",
+  "sessionReloginNoticeTitle": "سجّل الدخول مجددًا",
+  "sessionReloginNoticeBody": "لأسباب أمنية، غيّرنا طريقة تخزين جلستك. سجّل الدخول مجددًا وأنت متصل بالإنترنت حتى تستأنف مشاركة الموقع."
 }

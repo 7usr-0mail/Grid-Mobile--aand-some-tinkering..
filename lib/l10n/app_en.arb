@@ -3699,5 +3699,7 @@
     "description": "All caps label for the optional sharing-window name"
   },
   "contactsWindowNameHint": "e.g. Work hours",
-  "contactsSaveChanges": "Save changes"
+  "contactsSaveChanges": "Save changes",
+  "sessionReloginNoticeTitle": "Sign in again",
+  "sessionReloginNoticeBody": "For security, we changed how your session is stored. Sign in again while you're online so location sharing can resume."
 }

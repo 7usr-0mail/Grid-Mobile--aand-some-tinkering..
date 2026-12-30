@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Sluttiden måste vara efter starttiden.",
   "contactsNameOptional": "NAMN (VALFRITT)",
   "contactsWindowNameHint": "t.ex. Arbetstid",
-  "contactsSaveChanges": "Spara ändringar"
+  "contactsSaveChanges": "Spara ändringar",
+  "sessionReloginNoticeTitle": "Logga in igen",
+  "sessionReloginNoticeBody": "Av säkerhetsskäl har vi ändrat hur din session lagras. Logga in igen när du är uppkopplad så att platsdelningen kan återupptas."
 }

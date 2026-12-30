@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Waktu selesai harus setelah waktu mulai.",
   "contactsNameOptional": "NAMA (OPSIONAL)",
   "contactsWindowNameHint": "mis. Jam kerja",
-  "contactsSaveChanges": "Simpan perubahan"
+  "contactsSaveChanges": "Simpan perubahan",
+  "sessionReloginNoticeTitle": "Masuk lagi",
+  "sessionReloginNoticeBody": "Demi keamanan, kami mengubah cara sesi Anda disimpan. Masuk lagi saat terhubung internet agar berbagi lokasi dapat dilanjutkan."
 }

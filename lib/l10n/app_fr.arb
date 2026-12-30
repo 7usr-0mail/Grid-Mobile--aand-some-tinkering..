@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "L’heure de fin doit être postérieure à l’heure de début.",
   "contactsNameOptional": "NOM (FACULTATIF)",
   "contactsWindowNameHint": "par ex. Heures de bureau",
-  "contactsSaveChanges": "Enregistrer"
+  "contactsSaveChanges": "Enregistrer",
+  "sessionReloginNoticeTitle": "Reconnecte-toi",
+  "sessionReloginNoticeBody": "Pour des raisons de sécurité, nous avons changé la façon dont ta session est stockée. Reconnecte-toi en étant en ligne pour reprendre le partage de position."
 }

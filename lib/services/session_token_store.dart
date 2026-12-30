@@ -23,6 +23,9 @@ class SessionTokenStore {
   static const String _accessKey = 'session.accessToken';
   static const String _loginKey = 'session.loginToken';
   static const String migratedFlag = 'session_tokens_secure_v1';
+  /// Set when a legacy session was signed out; the splash screen shows a
+  /// one-time notice and clears it.
+  static const String reloginNoticeFlag = 'session_relogin_notice_pending';
 
   static final FlutterSecureStorage _storage = SecureStorageProvider.instance();
 
@@ -73,9 +76,11 @@ class SessionTokenStore {
       print('[Session] Local Matrix clear failed: $e');
     }
 
+    final hadLegacySession = legacy != null && legacy.isNotEmpty;
     await prefs.remove('token');
     await prefs.remove('loginToken');
     await prefs.remove('access_token');
+    if (hadLegacySession) await prefs.setBool(reloginNoticeFlag, true);
     await prefs.setBool('isLoggedIn', false);
     await clear();
     await prefs.setBool(migratedFlag, true);

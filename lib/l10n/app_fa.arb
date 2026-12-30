@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "زمان پایان باید بعد از شروع باشد.",
   "contactsNameOptional": "نام (اختیاری)",
   "contactsWindowNameHint": "مثلاً ساعات کاری",
-  "contactsSaveChanges": "ذخیره تغییرات"
+  "contactsSaveChanges": "ذخیره تغییرات",
+  "sessionReloginNoticeTitle": "دوباره وارد شوید",
+  "sessionReloginNoticeBody": "به دلایل امنیتی، روش ذخیره‌سازی نشست شما را تغییر داده‌ایم. لطفاً وقتی آنلاین هستید دوباره وارد شوید تا اشتراک‌گذاری موقعیت از سر گرفته شود."
 }

@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Das Ende muss nach dem Beginn liegen.",
   "contactsNameOptional": "NAME (OPTIONAL)",
   "contactsWindowNameHint": "z. B. Arbeitszeit",
-  "contactsSaveChanges": "Änderungen speichern"
+  "contactsSaveChanges": "Änderungen speichern",
+  "sessionReloginNoticeTitle": "Bitte erneut anmelden",
+  "sessionReloginNoticeBody": "Aus Sicherheitsgründen haben wir geändert, wie deine Sitzung gespeichert wird. Melde dich erneut an, während du online bist, damit das Teilen deines Standorts weiterlaufen kann."
 }

@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "Eindtijd moet na begintijd liggen.",
   "contactsNameOptional": "NAAM (OPTIONEEL)",
   "contactsWindowNameHint": "bijv. Werktijd",
-  "contactsSaveChanges": "Bewaar wijzigingen"
+  "contactsSaveChanges": "Bewaar wijzigingen",
+  "sessionReloginNoticeTitle": "Meld je opnieuw aan",
+  "sessionReloginNoticeBody": "Om veiligheidsredenen hebben we veranderd hoe je sessie wordt opgeslagen. Meld je opnieuw aan terwijl je online bent, zodat locatiedeling kan worden hervat."
 }

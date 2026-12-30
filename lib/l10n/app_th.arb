@@ -1118,5 +1118,7 @@
   "contactsEndAfterStart": "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่ม",
   "contactsNameOptional": "ชื่อ (ไม่บังคับ)",
   "contactsWindowNameHint": "เช่น เวลาทำงาน",
-  "contactsSaveChanges": "บันทึกการเปลี่ยนแปลง"
+  "contactsSaveChanges": "บันทึกการเปลี่ยนแปลง",
+  "sessionReloginNoticeTitle": "กรุณาเข้าสู่ระบบอีกครั้ง",
+  "sessionReloginNoticeBody": "เพื่อความปลอดภัย เราได้เปลี่ยนวิธีจัดเก็บเซสชันของคุณ โปรดเข้าสู่ระบบอีกครั้งขณะเชื่อมต่ออินเทอร์เน็ต เพื่อให้การแชร์ตำแหน่งกลับมาทำงาน"
 }
