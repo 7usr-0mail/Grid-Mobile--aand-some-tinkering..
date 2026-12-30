@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -35,15 +34,23 @@ class KeySharingPolicy {
   /// Legacy devices this code trusted (so turning the option off reverts only those).
   static const String _legacyTrustedPrefsKey = 'key_share_legacy_trusted';
 
+  /// Grid does not set up cross-signing, so `crossVerified` would never match.
+  /// `directlyVerifiedOnly` matches the manual emoji verification done here.
   static ShareKeysWith shareKeysWith() =>
-      kVerifiedOnlyKeySharing ? ShareKeysWith.crossVerified : ShareKeysWith.all;
+      kVerifiedOnlyKeySharing ? ShareKeysWith.directlyVerifiedOnly : ShareKeysWith.all;
 
   /// Users whose devices are all trusted, regardless of verification.
   static Future<Set<String>> exceptions() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_exceptionsPrefsKey);
     if (raw == null || raw.isEmpty) return <String>{};
-    return (jsonDecode(raw) as List).cast<String>().toSet();
+    try {
+      return (jsonDecode(raw) as List).cast<String>().toSet();
+    } catch (e) {
+      // A corrupt list must not break every sync; treat it as empty and log.
+      debugPrint('[KeySharing] exception list unreadable: $e');
+      return <String>{};
+    }
   }
 
   static Future<void> _saveExceptions(Set<String> users) async {
@@ -55,7 +62,7 @@ class KeySharingPolicy {
   static bool allowsKeyForward(DeviceKeys device, Set<String> exempt) {
     if (!kVerifiedOnlyKeySharing) return true;
     if (device.blocked) return false;
-    return device.verified || exempt.contains(device.userId);
+    return device.directVerified || exempt.contains(device.userId);
   }
 
   /// Adds [userId] to the exceptions and trusts all of their current devices.

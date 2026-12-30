@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -49,7 +48,6 @@ import 'package:grid_frontend/services/units_controller.dart';
 import 'package:grid_frontend/services/locale_controller.dart';
 import 'package:grid_frontend/l10n/l10n.dart';
 
-import 'screens/onboarding/splash_screen.dart';
 import 'screens/onboarding/welcome_screen.dart';
 import 'screens/onboarding/server_select_screen.dart';
 import 'widgets/app_initializer.dart';
@@ -188,8 +186,8 @@ Future<void> _boot() async {
       compute,
       vodozemacInit: () => vod.init(),
     ),
-    // Share encryption keys with all devices, not just cross-verified ones
-    // This ensures location sharing works without requiring device verification
+    // Room keys go to verified devices only while kVerifiedOnlyKeySharing is on,
+    // otherwise to every device (see KeySharingPolicy).
     shareKeysWith: KeySharingPolicy.shareKeysWith(),
   );
   await client.init().timeout(const Duration(seconds: 30));

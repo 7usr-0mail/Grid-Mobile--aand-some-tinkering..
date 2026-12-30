@@ -24,7 +24,8 @@ class DeviceVerificationService {
     // Trust devices of excepted contacts as they show up (no-op while the flag is off).
     _syncSubscription?.cancel();
     _syncSubscription = client.onSync.stream.listen((_) {
-      KeySharingPolicy.onSyncTick(client);
+      unawaited(KeySharingPolicy.onSyncTick(client).catchError(
+          (e) => debugPrint('[KeySharing] sync tick failed: $e')));
     });
   }
 

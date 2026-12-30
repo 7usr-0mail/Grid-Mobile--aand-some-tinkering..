@@ -261,6 +261,9 @@ class _VerificationFlowScreenState extends State<VerificationFlowScreen> {
     // Leaving mid-way must not leave the other device hanging.
     if (!v.isDone && !v.canceled) {
       v.cancel().catchError((_) {});
+    } else {
+      // Finished or cancelled: drop the SDK's secrets. Not done while a cancel is in flight.
+      v.dispose();
     }
     super.dispose();
   }

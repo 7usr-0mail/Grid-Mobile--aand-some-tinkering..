@@ -24,8 +24,8 @@ class SessionTokenStore {
   static const String _accessKey = 'session.accessToken';
   static const String _loginKey = 'session.loginToken';
   static const String migratedFlag = 'session_tokens_secure_v1';
-  /// Set when a legacy session was signed out; the splash screen shows a
-  /// one-time notice and clears it.
+  /// Set when a legacy session was signed out; the logged-out start (AppInitializer)
+  /// shows a one-time notice and clears it.
   static const String reloginNoticeFlag = 'session_relogin_notice_pending';
 
   static final FlutterSecureStorage _storage = SecureStorageProvider.instance();
@@ -58,10 +58,18 @@ class SessionTokenStore {
   ) async {
     if (prefs.getBool(migratedFlag) ?? false) return;
 
-    final legacy = prefs.getString('token');
-    if (legacy != null && legacy.isNotEmpty) {
-      final revoked = await _revokeLegacySession(legacy, prefs);
-      if (!revoked) {
+    // Both keys have held the live Synapse token: 'token' (JWT login) and
+    // 'access_token' (the old sign-up path). Revoke every one of them.
+    final legacyTokens = <String>{
+      prefs.getString('token') ?? '',
+      prefs.getString('access_token') ?? '',
+    }.where((t) => t.isNotEmpty).toList();
+    if (legacyTokens.isNotEmpty) {
+      var allRevoked = true;
+      for (final t in legacyTokens) {
+        if (!await _revokeLegacySession(t, prefs)) allRevoked = false;
+      }
+      if (!allRevoked) {
         print('[Session] Legacy session not yet revoked; will retry on next launch.');
         return;
       }

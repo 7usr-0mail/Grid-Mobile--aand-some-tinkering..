@@ -714,8 +714,9 @@ class _SignUpScreenState extends State<SignUpScreen> with TickerProviderStateMix
 
   Future<void> _saveToken(String token, String userId) async {
     final prefs = await SharedPreferences.getInstance();
-    // Access token is held in SessionTokenStore (written by loginWithJWT),
-    // not in SharedPreferences.
+    // The access token goes to secure storage, never to SharedPreferences.
+    // Registration does not go through loginWithJWT, so write it here.
+    await SessionTokenStore.writeAccessToken(token);
     await prefs.setString('user_id', userId);
 
     // Store the custom homeserver URL for restoration
