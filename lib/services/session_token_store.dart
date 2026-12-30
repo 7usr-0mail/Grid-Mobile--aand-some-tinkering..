@@ -45,7 +45,12 @@ class SessionTokenStore {
   }
 
   /// One-time forced sign-out for installs that still have plaintext tokens.
-  /// Safe to call on every boot; it does nothing after the first run.
+  ///
+  /// The old session is revoked on the server first. If that fails (offline,
+  /// server down), the plaintext token is kept and the step is retried on the
+  /// next launch, so a revoke is never silently skipped. Once the server has
+  /// accepted the revoke (or already rejects the token), everything local is
+  /// removed and the user is asked to sign in again.
   static Future<void> migrateLegacySessionTokens(
     Client client,
     SharedPreferences prefs,
@@ -54,36 +59,48 @@ class SessionTokenStore {
 
     final legacy = prefs.getString('token');
     if (legacy != null && legacy.isNotEmpty) {
-      // Revoke the old access token on the server so a copy of it is useless.
-      try {
-        final customHomeserver = prefs.getString('custom_homeserver');
-        final uri = (customHomeserver != null && customHomeserver.isNotEmpty)
-            ? Uri.https(customHomeserver, '/_matrix/client/v3/logout')
-            : Uri.parse('${dotenv.env['MATRIX_SERVER_URL']}/_matrix/client/v3/logout');
-        await http
-            .post(uri, headers: {'Authorization': 'Bearer $legacy'})
-            .timeout(const Duration(seconds: 10));
-      } catch (e) {
-        // Offline or already revoked. The local wipe below still runs.
-        print('[Session] Could not revoke legacy session on server: $e');
+      final revoked = await _revokeLegacySession(legacy, prefs);
+      if (!revoked) {
+        print('[Session] Legacy session not yet revoked; will retry on next launch.');
+        return;
       }
+
+      // Drop the local Matrix session so the restored DB state can't resurrect it.
+      try {
+        if (client.isLogged()) await client.clear();
+      } catch (e) {
+        print('[Session] Local Matrix clear failed: $e');
+      }
+      await prefs.setBool(reloginNoticeFlag, true);
     }
 
-    // Drop the local Matrix session so the restored DB state can't resurrect it.
-    try {
-      if (client.isLogged()) await client.clear();
-    } catch (e) {
-      print('[Session] Local Matrix clear failed: $e');
-    }
-
-    final hadLegacySession = legacy != null && legacy.isNotEmpty;
     await prefs.remove('token');
     await prefs.remove('loginToken');
     await prefs.remove('access_token');
-    if (hadLegacySession) await prefs.setBool(reloginNoticeFlag, true);
     await prefs.setBool('isLoggedIn', false);
     await clear();
     await prefs.setBool(migratedFlag, true);
     print('[Session] Legacy plaintext session removed; sign-in required.');
+  }
+
+  /// Returns true when the server no longer accepts [token] (revoked now, or
+  /// already rejected). Returns false on network or server errors.
+  static Future<bool> _revokeLegacySession(String token, SharedPreferences prefs) async {
+    try {
+      final customHomeserver = prefs.getString('custom_homeserver');
+      final uri = (customHomeserver != null && customHomeserver.isNotEmpty)
+          ? Uri.https(customHomeserver, '/_matrix/client/v3/logout')
+          : Uri.parse('${dotenv.env['MATRIX_SERVER_URL']}/_matrix/client/v3/logout');
+      final response = await http
+          .post(uri, headers: {'Authorization': 'Bearer $token'})
+          .timeout(const Duration(seconds: 10));
+      if (response.statusCode == 200) return true;
+      if (response.statusCode == 401 || response.statusCode == 403) return true;
+      print('[Session] Revoke returned HTTP ${response.statusCode}; will retry.');
+      return false;
+    } catch (e) {
+      print('[Session] Could not revoke legacy session: $e');
+      return false;
+    }
   }
 }
