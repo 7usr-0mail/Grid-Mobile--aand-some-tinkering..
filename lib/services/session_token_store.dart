@@ -5,6 +5,7 @@ import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:grid_frontend/services/secure_storage_provider.dart';
+import 'package:grid_frontend/services/key_sharing_policy.dart';
 
 /// Holds the two long-lived session credentials:
 ///   * the Matrix access token (restores the Synapse session on launch)
@@ -66,6 +67,13 @@ class SessionTokenStore {
       }
 
       // Drop the local Matrix session so the restored DB state can't resurrect it.
+      // The clear below removes the device list. Keep the pre-update devices
+      // so their trust can be restored after the user signs in again.
+      try {
+        await KeySharingPolicy.snapshotLegacyDevices(client);
+      } catch (e) {
+        print('[Session] Device snapshot failed: $e');
+      }
       try {
         if (client.isLogged()) await client.clear();
       } catch (e) {

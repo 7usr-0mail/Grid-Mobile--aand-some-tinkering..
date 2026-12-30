@@ -25,6 +25,16 @@ class KeySharingPolicy {
   /// Lets removing the exception revoke exactly that trust again.
   static const String _autoTrustedPrefsKey = 'key_share_auto_trusted';
 
+  /// "userId|deviceId" for every device that existed before this update
+  /// (captured once, see [snapshotLegacyDevices]).
+  static const String _legacySnapshotPrefsKey = 'key_share_legacy_devices';
+
+  /// Whether pre-update devices are trusted (default on, user can turn off).
+  static const String _legacyEnabledPrefsKey = 'key_share_legacy_trust_enabled';
+
+  /// Legacy devices this code trusted (so turning the option off reverts only those).
+  static const String _legacyTrustedPrefsKey = 'key_share_legacy_trusted';
+
   static ShareKeysWith shareKeysWith() =>
       kVerifiedOnlyKeySharing ? ShareKeysWith.crossVerified : ShareKeysWith.all;
 
@@ -86,10 +96,92 @@ class KeySharingPolicy {
   }
 
   /// Called after every sync. Trusts devices of excepted contacts that appeared
-  /// since the last sync. Does nothing while verified-only sharing is off.
+  /// since the last sync, and pre-update devices that are still unverified.
+  /// Does nothing while verified-only sharing is off.
   static Future<void> onSyncTick(Client client) async {
     if (!kVerifiedOnlyKeySharing) return;
     await applyExceptions(client);
+    await applyLegacyTrust(client);
+  }
+
+  /// Records every device the client knows about, once. Must run before the
+  /// local Matrix database is cleared (forced re-login), because that clear
+  /// removes the device list. Devices seen after this point are not included.
+  static Future<void> snapshotLegacyDevices(Client client) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.containsKey(_legacySnapshotPrefsKey)) return;
+    final list = <String>[];
+    for (final entry in client.userDeviceKeys.entries) {
+      for (final device in entry.value.deviceKeys.values) {
+        list.add('${entry.key}|${device.deviceId}');
+      }
+    }
+    await prefs.setStringList(_legacySnapshotPrefsKey, list);
+  }
+
+  static Future<bool> legacyTrustEnabled() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_legacyEnabledPrefsKey) ?? true;
+  }
+
+  /// Turning this off reverts the trust this code granted to pre-update devices.
+  /// Devices the user verified by hand are not touched.
+  static Future<void> setLegacyTrustEnabled(Client client, bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_legacyEnabledPrefsKey, enabled);
+    if (enabled) {
+      await applyLegacyTrust(client);
+    } else {
+      await _revokeRecorded(client, _legacyTrustedPrefsKey);
+    }
+  }
+
+  /// Trusts still-unverified pre-update devices, and records what it changed.
+  static Future<void> applyLegacyTrust(Client client) async {
+    if (!await legacyTrustEnabled()) return;
+    final prefs = await SharedPreferences.getInstance();
+    final snapshot = prefs.getStringList(_legacySnapshotPrefsKey) ?? const <String>[];
+    if (snapshot.isEmpty) return;
+    final recorded = (prefs.getStringList(_legacyTrustedPrefsKey) ?? const <String>[]).toList();
+    var changed = false;
+    for (final entry in snapshot) {
+      if (recorded.contains(entry)) continue;
+      final sep = entry.indexOf('|');
+      if (sep < 0) continue;
+      final device = client.userDeviceKeys[entry.substring(0, sep)]
+          ?.deviceKeys[entry.substring(sep + 1)];
+      if (device == null || device.verified || device.blocked) continue;
+      try {
+        await device.setVerified(true, false);
+        recorded.add(entry);
+        changed = true;
+      } catch (e) {
+        debugPrint('[KeySharing] could not trust legacy device: $e');
+      }
+    }
+    if (changed) await prefs.setStringList(_legacyTrustedPrefsKey, recorded);
+  }
+
+  /// Un-trusts every device recorded under [prefsKey], then clears the record.
+  static Future<void> _revokeRecorded(Client client, String prefsKey) async {
+    final prefs = await SharedPreferences.getInstance();
+    final recorded = (prefs.getStringList(prefsKey) ?? const <String>[]).toList();
+    final remaining = <String>[];
+    for (final entry in recorded) {
+      final sep = entry.indexOf('|');
+      final device = sep < 0
+          ? null
+          : client.userDeviceKeys[entry.substring(0, sep)]?.deviceKeys[entry.substring(sep + 1)];
+      if (device != null && device.verified) {
+        try {
+          await device.setVerified(false, false);
+        } catch (e) {
+          debugPrint('[KeySharing] could not revoke device: $e');
+          remaining.add(entry); // keep the record so a later call can retry
+        }
+      }
+    }
+    await prefs.setStringList(prefsKey, remaining);
   }
 
   /// Trusts devices that appeared since the last check for excepted users.
