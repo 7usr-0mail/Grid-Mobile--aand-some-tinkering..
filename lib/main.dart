@@ -269,9 +269,12 @@ Future<void> _boot() async {
       if (client.isLogged()) {
         final pushService = PushNotificationService(client: client);
         // Network call — never allowed to block first frame.
+        // Must outlast PushNotificationService's own APNs/FCM wait (up to ~40s)
+        // plus the iOS permission prompt. This runs unawaited, so it never
+        // delays the first frame.
         unawaited(pushService
             .register()
-            .timeout(const Duration(seconds: 15))
+            .timeout(const Duration(seconds: 90))
             .catchError((e) => debugPrint('[Push] register failed: $e')));
       }
     } catch (e) {
