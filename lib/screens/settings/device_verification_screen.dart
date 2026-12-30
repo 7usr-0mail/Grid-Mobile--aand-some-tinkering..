@@ -376,7 +376,7 @@ class _KeyShareExceptionTileState extends State<KeyShareExceptionTile> {
       if (value) {
         await KeySharingPolicy.addException(client, widget.userId);
       } else {
-        await KeySharingPolicy.removeException(widget.userId);
+        await KeySharingPolicy.removeException(client, widget.userId);
       }
       if (mounted) setState(() => _on = value);
     } catch (e) {

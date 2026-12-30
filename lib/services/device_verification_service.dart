@@ -7,6 +7,7 @@ import 'package:matrix/matrix.dart';
 import 'package:grid_frontend/l10n/l10n.dart';
 import 'package:grid_frontend/screens/settings/device_verification_screen.dart';
 import 'package:grid_frontend/services/in_app_notifier.dart';
+import 'package:grid_frontend/services/key_sharing_policy.dart';
 import 'package:grid_frontend/services/root_navigator.dart';
 
 /// Listens for verification requests that other devices send to us and shows
@@ -20,7 +21,14 @@ class DeviceVerificationService {
   void start(Client client) {
     _subscription?.cancel();
     _subscription = client.onKeyVerificationRequest.stream.listen(_onRequest);
+    // Trust devices of excepted contacts as they show up (no-op while the flag is off).
+    _syncSubscription?.cancel();
+    _syncSubscription = client.onSync.stream.listen((_) {
+      KeySharingPolicy.onSyncTick(client);
+    });
   }
+
+  StreamSubscription<SyncUpdate>? _syncSubscription;
 
   void _onRequest(KeyVerification request) {
     final l10n = L10n.current;

@@ -19,6 +19,10 @@ class KeySharingPolicy {
 
   static const String _exceptionsPrefsKey = 'key_share_exception_users';
 
+  /// "userId|deviceId" for devices that an exception trusted (not the user).
+  /// Lets removing the exception revoke exactly that trust again.
+  static const String _autoTrustedPrefsKey = 'key_share_auto_trusted';
+
   static ShareKeysWith shareKeysWith() =>
       kVerifiedOnlyKeySharing ? ShareKeysWith.crossVerified : ShareKeysWith.all;
 
@@ -50,12 +54,40 @@ class KeySharingPolicy {
     await _trustDevicesOf(client, userId);
   }
 
-  /// Removes the exception. Devices already trusted stay trusted; revoking
-  /// trust is a separate, per-device decision.
-  static Future<void> removeException(String userId) async {
+  /// Removes the exception and revokes the trust that the exception itself
+  /// granted. Devices the user verified by hand are not touched. Caveat: if
+  /// the user verifies a device by hand after the exception already trusted
+  /// it, removing the exception revokes it too.
+  static Future<void> removeException(Client client, String userId) async {
     final users = await exceptions();
     users.remove(userId);
     await _saveExceptions(users);
+
+    final prefs = await SharedPreferences.getInstance();
+    final recorded = (prefs.getStringList(_autoTrustedPrefsKey) ?? const <String>[]).toList();
+    final prefix = '$userId|';
+    final mine = recorded.where((e) => e.startsWith(prefix)).toList();
+    for (final entry in mine) {
+      final deviceId = entry.substring(prefix.length);
+      final device = client.userDeviceKeys[userId]?.deviceKeys[deviceId];
+      if (device != null && device.verified) {
+        try {
+          await device.setVerified(false, false);
+        } catch (e) {
+          debugPrint('[KeySharing] could not revoke device of $userId: $e');
+          continue; // keep the record so a later call can retry
+        }
+      }
+      recorded.remove(entry);
+    }
+    await prefs.setStringList(_autoTrustedPrefsKey, recorded);
+  }
+
+  /// Called after every sync. Trusts devices of excepted contacts that appeared
+  /// since the last sync. Does nothing while verified-only sharing is off.
+  static Future<void> onSyncTick(Client client) async {
+    if (!kVerifiedOnlyKeySharing) return;
+    await applyExceptions(client);
   }
 
   /// Trusts devices that appeared since the last check for excepted users.
@@ -67,13 +99,20 @@ class KeySharingPolicy {
 
   static Future<void> _trustDevicesOf(Client client, String userId) async {
     final devices = client.userDeviceKeys[userId]?.deviceKeys.values ?? const <DeviceKeys>[];
+    final newlyTrusted = <String>[];
     for (final device in devices) {
       if (device.verified || device.blocked) continue;
       try {
         await device.setVerified(true, false);
+        newlyTrusted.add('$userId|${device.deviceId}');
       } catch (e) {
         debugPrint('[KeySharing] could not trust device of $userId: $e');
       }
     }
+    if (newlyTrusted.isEmpty) return;
+    final prefs = await SharedPreferences.getInstance();
+    final recorded = (prefs.getStringList(_autoTrustedPrefsKey) ?? const <String>[]).toList();
+    recorded.addAll(newlyTrusted.where((e) => !recorded.contains(e)));
+    await prefs.setStringList(_autoTrustedPrefsKey, recorded);
   }
 }
