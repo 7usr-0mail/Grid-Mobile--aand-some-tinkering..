@@ -10,9 +10,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// ON:  room keys go only to verified devices, plus devices of contacts that
 ///      have an explicit exception.
 ///
-/// Stays OFF until the verification flow has been tested on devices. Flip
-/// this constant to activate the whole policy; nothing else changes.
-const bool kVerifiedOnlyKeySharing = false;
+/// ON (enabled by the maintainer). Unverified devices no longer receive our
+/// room keys, and forwarding to them is refused. Contacts who should still
+/// receive keys need a per-contact exception or verification.
+/// To roll back, set this back to false.
+const bool kVerifiedOnlyKeySharing = true;
 
 class KeySharingPolicy {
   KeySharingPolicy._();
