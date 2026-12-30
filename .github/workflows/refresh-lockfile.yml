@@ -1,0 +1,38 @@
+name: Refresh pubspec.lock
+
+# Temporary helper: regenerates pubspec.lock on this branch with the pinned
+# Flutter version, so the lockfile can be updated without a local Flutter SDK.
+# Remove once the lockfile is current.
+on:
+  push:
+    branches: [arena/7a5ddabe-grid-mobile-aand-some-tinkerin]
+    paths: [pubspec.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.5'
+          channel: stable
+      - name: flutter pub get
+        run: flutter pub get
+      - name: Commit updated lockfile
+        run: |
+          if git diff --quiet -- pubspec.lock; then
+            echo "pubspec.lock already up to date"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pubspec.lock
+          git commit -m "Regenerate pubspec.lock with flutter pub get"
+          git push origin HEAD:${{ github.ref_name }}
