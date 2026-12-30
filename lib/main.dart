@@ -83,6 +83,7 @@ import 'package:matrix/encryption.dart';
 import 'package:grid_frontend/services/device_verification_service.dart';
 import 'package:grid_frontend/services/root_navigator.dart';
 import 'package:grid_frontend/services/key_sharing_policy.dart';
+import 'package:grid_frontend/config/app_config.dart';
 
 
 
@@ -147,7 +148,7 @@ Future<void> _boot() async {
   }
 
   // Load .env file
-  await _tryBootStep('dotenv', dotenv.load(fileName: ".env"), const Duration(seconds: 5));
+  await _tryBootStep('dotenv', Future<void>.microtask(loadAppConfig), const Duration(seconds: 5));
 
   // Initialize DatabaseService
   final databaseService = DatabaseService();

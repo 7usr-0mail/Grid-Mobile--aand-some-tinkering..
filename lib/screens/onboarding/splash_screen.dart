@@ -7,6 +7,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:grid_frontend/services/backwards_compatibility_service.dart';
 import 'package:grid_frontend/services/session_token_store.dart';
 import 'package:grid_frontend/services/in_app_notifier.dart';
+import 'package:grid_frontend/config/app_config.dart';
 
 class SplashScreen extends StatefulWidget {
   @override
@@ -96,7 +97,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     
     // Ensure environment variables are loaded
     try {
-      await dotenv.load(fileName: ".env");
+      loadAppConfig();
     } catch (e) {
       print('Error loading .env file: $e');
     }
