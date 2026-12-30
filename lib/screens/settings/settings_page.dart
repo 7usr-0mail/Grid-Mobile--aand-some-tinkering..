@@ -74,6 +74,7 @@ import '../../widgets/grid/grid_button.dart';
 import '../../widgets/grid/grid_mono.dart';
 import '../../widgets/grid/grid_segmented.dart';
 import 'package:grid_frontend/services/session_token_store.dart';
+import 'package:grid_frontend/screens/settings/device_verification_screen.dart';
 
 class SettingsPage extends StatefulWidget {
   @override
@@ -2440,6 +2441,13 @@ class _SettingsPageState extends State<SettingsPage> {
                   colorScheme: colorScheme,
                   mono: true,
                 ),
+                _buildSettingsDivider(),
+                _buildMenuOption(
+                  icon: Icons.verified_user_outlined,
+                  title: context.l10n.deviceVerificationSettingsTile,
+                  onTap: _openDeviceVerification,
+                  colorScheme: colorScheme,
+                ),
               ],
             ),
 
@@ -2555,6 +2563,13 @@ class _SettingsPageState extends State<SettingsPage> {
           ],
         ),
       ),
+    );
+  }
+
+  void _openDeviceVerification() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const DeviceVerificationOverviewScreen()),
     );
   }
 

@@ -79,6 +79,9 @@ import 'package:grid_frontend/services/push/notification_channels.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:grid_frontend/services/session_token_store.dart';
+import 'package:matrix/encryption.dart';
+import 'package:grid_frontend/services/device_verification_service.dart';
+import 'package:grid_frontend/services/root_navigator.dart';
 
 
 
@@ -176,6 +179,9 @@ Future<void> _boot() async {
     database: database,
     httpClient: MatrixHttpClient(),
     importantStateEvents: {agentRoomEvent},
+    // Emoji (SAS) verification is what lets users trust a device before it
+    // receives room keys. Without this set, verification is unavailable.
+    verificationMethods: {KeyVerificationMethod.emoji},
     nativeImplementations: NativeImplementationsIsolate(
       compute,
       vodozemacInit: () => vod.init(),
@@ -185,6 +191,7 @@ Future<void> _boot() async {
     shareKeysWith: ShareKeysWith.all,
   );
   await client.init().timeout(const Duration(seconds: 30));
+  DeviceVerificationService.instance.start(client);
 
   // Forward room keys unless the requester has positively left / been banned.
   // Fail-open: Grid rooms only carry current location (no history worth
@@ -514,6 +521,7 @@ Future<void> _boot() async {
         child: AnimatedBuilder(
           animation: Listenable.merge([ThemeController.instance, LocaleController.instance]),
           builder: (context, _) => MaterialApp(
+            navigatorKey: rootNavigatorKey,
             title: 'Grid',
             locale: LocaleController.instance.selected,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
