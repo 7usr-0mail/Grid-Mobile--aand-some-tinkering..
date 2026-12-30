@@ -664,7 +664,7 @@ class _GroupProfileModalState extends State<GroupProfileModal> with TickerProvid
       } else {
         print('[Group Avatar Upload R2] Failed with status ${response.statusCode}');
         print('[Group Avatar Upload R2] Response status: ${response.statusCode}');
-        throw Exception('Upload failed with status ${response.statusCode}: ${response.body}');
+        throw Exception('Upload failed with status ${response.statusCode}');
       }
     } catch (e) {
       print('[Group Avatar Upload R2] Error: $e');

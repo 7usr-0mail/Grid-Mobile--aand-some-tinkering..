@@ -64,8 +64,6 @@ class LibreLocationService implements LocationService {
         final locationUpdate = _mapPositionToLocationUpdate(position);
         _locationStreamController.add(locationUpdate);
         DebugLogService.instance.log('location', {
-          'latitude': position.latitude,
-          'longitude': position.longitude,
           'accuracy': position.accuracy,
           'speed': position.speed,
           'heading': position.heading,
@@ -87,8 +85,6 @@ class LibreLocationService implements LocationService {
         _locationStreamController.add(locationUpdate);
         DebugLogService.instance.log('motion_change', {
           'isMoving': position.isMoving,
-          'lat': position.latitude,
-          'lng': position.longitude,
         });
       });
 
@@ -188,8 +184,6 @@ class LibreLocationService implements LocationService {
       final locationUpdate = _mapPositionToLocationUpdate(position);
       print("Manual location ping completed");
       DebugLogService.instance.log('location', {
-        'latitude': position.latitude,
-        'longitude': position.longitude,
         'accuracy': position.accuracy,
         'speed': position.speed,
         'heading': position.heading,

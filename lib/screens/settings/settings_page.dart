@@ -1703,7 +1703,7 @@ class _SettingsPageState extends State<SettingsPage> {
         final avatarService = AvatarAnnouncementService(client);
         await avatarService.broadcastProfPicToAllRooms();
       } else {
-        throw Exception(L10n.current.settingsUploadFailed(response.body));
+        throw Exception(L10n.current.settingsUploadFailed('HTTP ${response.statusCode}'));
       }
     } catch (e) {
       // Close loading dialog if still open
@@ -2188,7 +2188,7 @@ class _SettingsPageState extends State<SettingsPage> {
         print("Failed to delete account: status ${response.statusCode}");
         InAppNotifier.instance.show(
           title: context.l10n.settingsDeleteAccountFailed,
-          message: response.body,
+          message: 'HTTP ${response.statusCode}',
           variant: InAppNotificationVariant.error,
         );
       }

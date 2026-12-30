@@ -208,7 +208,7 @@ class PasskeyService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to list passkeys: ${response.body}');
+      throw Exception('Failed to list passkeys: HTTP ${response.statusCode}');
     }
 
     final data = jsonDecode(response.body);
@@ -228,7 +228,7 @@ class PasskeyService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to delete passkey: ${response.body}');
+      throw Exception('Failed to delete passkey: HTTP ${response.statusCode}');
     }
   }
 
@@ -244,7 +244,7 @@ class PasskeyService {
     );
 
     if (response.statusCode != 200) {
-      throw Exception('Failed to rename passkey: ${response.body}');
+      throw Exception('Failed to rename passkey: HTTP ${response.statusCode}');
     }
   }
 
