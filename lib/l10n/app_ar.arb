@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "يريد جهاز آخر التحقق معك. هل تقبل؟",
   "deviceVerificationIncomingTitle": "طلب تحقق",
   "deviceVerificationIncomingBody": "يريد جهاز جهة اتصال التحقق.",
-  "deviceVerificationOpen": "فتح"
+  "deviceVerificationOpen": "فتح",
+  "deviceVerificationExceptionTitle": "مشاركة المفاتيح مع جميع أجهزة جهة الاتصال هذه"
 }

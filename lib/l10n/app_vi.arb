@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "Một thiết bị khác muốn xác minh với bạn. Chấp nhận?",
   "deviceVerificationIncomingTitle": "Yêu cầu xác minh",
   "deviceVerificationIncomingBody": "Thiết bị của một liên hệ muốn xác minh.",
-  "deviceVerificationOpen": "Mở"
+  "deviceVerificationOpen": "Mở",
+  "deviceVerificationExceptionTitle": "Chia sẻ khóa với tất cả thiết bị của liên hệ này"
 }

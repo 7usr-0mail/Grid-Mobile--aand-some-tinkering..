@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "מכשיר אחר רוצה לאמת איתך. לקבל?",
   "deviceVerificationIncomingTitle": "בקשת אימות",
   "deviceVerificationIncomingBody": "המכשיר של איש קשר רוצה לאמת.",
-  "deviceVerificationOpen": "פתח"
+  "deviceVerificationOpen": "פתח",
+  "deviceVerificationExceptionTitle": "שיתוף מפתחות עם כל המכשירים של איש הקשר הזה"
 }

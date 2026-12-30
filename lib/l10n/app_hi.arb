@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "कोई और डिवाइस आपके साथ सत्यापित होना चाहता है। स्वीकार करें?",
   "deviceVerificationIncomingTitle": "सत्यापन अनुरोध",
   "deviceVerificationIncomingBody": "किसी संपर्क का डिवाइस सत्यापित होना चाहता है।",
-  "deviceVerificationOpen": "खोलें"
+  "deviceVerificationOpen": "खोलें",
+  "deviceVerificationExceptionTitle": "इस संपर्क के सभी डिवाइस के साथ कुंजियाँ साझा करें"
 }

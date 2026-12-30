@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "다른 기기가 나와 확인하려고 합니다. 수락하시겠습니까?",
   "deviceVerificationIncomingTitle": "확인 요청",
   "deviceVerificationIncomingBody": "연락처의 기기가 확인을 요청했습니다.",
-  "deviceVerificationOpen": "열기"
+  "deviceVerificationOpen": "열기",
+  "deviceVerificationExceptionTitle": "이 연락처의 모든 기기와 키 공유"
 }

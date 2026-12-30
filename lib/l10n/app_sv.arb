@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "En annan enhet vill verifiera med dig. Godkänna?",
   "deviceVerificationIncomingTitle": "Verifieringsbegäran",
   "deviceVerificationIncomingBody": "En kontakts enhet vill verifiera.",
-  "deviceVerificationOpen": "Öppna"
+  "deviceVerificationOpen": "Öppna",
+  "deviceVerificationExceptionTitle": "Dela nycklar med alla hans eller hennes enheter"
 }

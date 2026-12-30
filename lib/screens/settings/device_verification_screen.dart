@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import 'package:grid_frontend/l10n/l10n.dart';
 import 'package:grid_frontend/services/in_app_notifier.dart';
+import 'package:grid_frontend/services/key_sharing_policy.dart';
 
 /// Lists the devices of one user and lets the user verify them.
 class DeviceVerificationScreen extends StatefulWidget {
@@ -112,6 +113,13 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen> {
         ),
       ),
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    // Trust devices of excepted contacts that appeared since the last check.
+    KeySharingPolicy.applyExceptions(Provider.of<Client>(context, listen: false));
   }
 
   @override
@@ -336,6 +344,52 @@ class _VerificationFlowScreenState extends State<VerificationFlowScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.deviceVerificationTitle)),
       body: Padding(padding: const EdgeInsets.all(16), child: body),
+    );
+  }
+}
+
+/// Per-contact exception: share keys with all of this contact's devices.
+/// Not placed on any screen yet; add it to the contact profile to activate.
+class KeyShareExceptionTile extends StatefulWidget {
+  final String userId;
+
+  const KeyShareExceptionTile({super.key, required this.userId});
+
+  @override
+  State<KeyShareExceptionTile> createState() => _KeyShareExceptionTileState();
+}
+
+class _KeyShareExceptionTileState extends State<KeyShareExceptionTile> {
+  bool _on = false;
+
+  @override
+  void initState() {
+    super.initState();
+    KeySharingPolicy.exceptions().then((users) {
+      if (mounted) setState(() => _on = users.contains(widget.userId));
+    });
+  }
+
+  Future<void> _toggle(bool value) async {
+    final client = Provider.of<Client>(context, listen: false);
+    try {
+      if (value) {
+        await KeySharingPolicy.addException(client, widget.userId);
+      } else {
+        await KeySharingPolicy.removeException(widget.userId);
+      }
+      if (mounted) setState(() => _on = value);
+    } catch (e) {
+      print('[KeySharing] toggle failed: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      title: Text(context.l10n.deviceVerificationExceptionTitle),
+      value: _on,
+      onChanged: _toggle,
     );
   }
 }

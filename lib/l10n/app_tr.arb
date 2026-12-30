@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "Başka bir cihaz seninle doğrulamak istiyor. Kabul edilsin mi?",
   "deviceVerificationIncomingTitle": "Doğrulama isteği",
   "deviceVerificationIncomingBody": "Bir kişinin cihazı doğrulamak istiyor.",
-  "deviceVerificationOpen": "Aç"
+  "deviceVerificationOpen": "Aç",
+  "deviceVerificationExceptionTitle": "Anahtarları bu kişinin tüm cihazlarıyla paylaş"
 }

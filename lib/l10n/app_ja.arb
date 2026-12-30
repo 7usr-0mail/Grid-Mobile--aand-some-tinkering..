@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "別のデバイスがあなたと確認したがっています。承諾しますか？",
   "deviceVerificationIncomingTitle": "確認リクエスト",
   "deviceVerificationIncomingBody": "連絡先のデバイスが確認したがっています。",
-  "deviceVerificationOpen": "開く"
+  "deviceVerificationOpen": "開く",
+  "deviceVerificationExceptionTitle": "この連絡先のすべてのデバイスと鍵を共有"
 }

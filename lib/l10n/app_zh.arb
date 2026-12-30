@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "另一台设备想与你进行验证。是否接受？",
   "deviceVerificationIncomingTitle": "验证请求",
   "deviceVerificationIncomingBody": "某位联系人的设备想进行验证。",
-  "deviceVerificationOpen": "打开"
+  "deviceVerificationOpen": "打开",
+  "deviceVerificationExceptionTitle": "与该联系人的所有设备共享密钥"
 }

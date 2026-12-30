@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "دستگاه دیگری می‌خواهد با شما تأیید کند. بپذیرید؟",
   "deviceVerificationIncomingTitle": "درخواست تأیید",
   "deviceVerificationIncomingBody": "دستگاه یک مخاطب می‌خواهد تأیید کند.",
-  "deviceVerificationOpen": "باز کردن"
+  "deviceVerificationOpen": "باز کردن",
+  "deviceVerificationExceptionTitle": "اشتراک‌گذاری کلیدها با همه دستگاه‌های این مخاطب"
 }

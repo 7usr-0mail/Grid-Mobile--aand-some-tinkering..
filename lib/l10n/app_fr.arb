@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "Un autre appareil veut se vérifier avec toi. Accepter ?",
   "deviceVerificationIncomingTitle": "Demande de vérification",
   "deviceVerificationIncomingBody": "L'appareil d'un contact veut se vérifier.",
-  "deviceVerificationOpen": "Ouvrir"
+  "deviceVerificationOpen": "Ouvrir",
+  "deviceVerificationExceptionTitle": "Partager les clés avec tous ses appareils"
 }

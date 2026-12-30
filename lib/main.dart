@@ -82,6 +82,7 @@ import 'package:grid_frontend/services/session_token_store.dart';
 import 'package:matrix/encryption.dart';
 import 'package:grid_frontend/services/device_verification_service.dart';
 import 'package:grid_frontend/services/root_navigator.dart';
+import 'package:grid_frontend/services/key_sharing_policy.dart';
 
 
 
@@ -188,7 +189,7 @@ Future<void> _boot() async {
     ),
     // Share encryption keys with all devices, not just cross-verified ones
     // This ensures location sharing works without requiring device verification
-    shareKeysWith: ShareKeysWith.all,
+    shareKeysWith: KeySharingPolicy.shareKeysWith(),
   );
   await client.init().timeout(const Duration(seconds: 30));
   DeviceVerificationService.instance.start(client);
@@ -199,6 +200,13 @@ Future<void> _boot() async {
   client.onRoomKeyRequest.stream.listen((request) async {
     final room = request.room;
     final requestingUserId = request.requestingDevice.userId;
+    if (kVerifiedOnlyKeySharing) {
+      final exempt = await KeySharingPolicy.exceptions();
+      if (!KeySharingPolicy.allowsKeyForward(request.requestingDevice, exempt)) {
+        Logs().w('[KeyForward] Refusing unverified device of $requestingUserId');
+        return;
+      }
+    }
     try {
       Membership? membership = room
           .getState(EventTypes.RoomMember, requestingUserId)

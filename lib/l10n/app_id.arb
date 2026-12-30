@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "Perangkat lain ingin memverifikasi dengan Anda. Terima?",
   "deviceVerificationIncomingTitle": "Permintaan verifikasi",
   "deviceVerificationIncomingBody": "Perangkat kontak ingin memverifikasi.",
-  "deviceVerificationOpen": "Buka"
+  "deviceVerificationOpen": "Buka",
+  "deviceVerificationExceptionTitle": "Bagikan kunci dengan semua perangkat kontak ini"
 }

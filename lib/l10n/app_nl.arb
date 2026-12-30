@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "Een ander apparaat wil met je verifiëren. Accepteren?",
   "deviceVerificationIncomingTitle": "Verificatieverzoek",
   "deviceVerificationIncomingBody": "Het apparaat van een contact wil verifiëren.",
-  "deviceVerificationOpen": "Openen"
+  "deviceVerificationOpen": "Openen",
+  "deviceVerificationExceptionTitle": "Sleutels delen met alle apparaten van dit contact"
 }

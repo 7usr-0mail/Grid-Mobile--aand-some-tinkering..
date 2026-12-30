@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "อุปกรณ์อื่นต้องการยืนยันกับคุณ ยอมรับไหม?",
   "deviceVerificationIncomingTitle": "คำขอยืนยัน",
   "deviceVerificationIncomingBody": "อุปกรณ์ของผู้ติดต่อต้องการยืนยัน",
-  "deviceVerificationOpen": "เปิด"
+  "deviceVerificationOpen": "เปิด",
+  "deviceVerificationExceptionTitle": "แชร์คีย์กับอุปกรณ์ทั้งหมดของผู้ติดต่อนี้"
 }

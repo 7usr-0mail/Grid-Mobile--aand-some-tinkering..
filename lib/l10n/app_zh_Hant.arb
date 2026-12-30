@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "另一台裝置想與你驗證。要接受嗎？",
   "deviceVerificationIncomingTitle": "驗證請求",
   "deviceVerificationIncomingBody": "某位聯絡人的裝置想要驗證。",
-  "deviceVerificationOpen": "開啟"
+  "deviceVerificationOpen": "開啟",
+  "deviceVerificationExceptionTitle": "與此聯絡人的所有裝置共用金鑰"
 }

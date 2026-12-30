@@ -1143,5 +1143,6 @@
   "deviceVerificationAcceptRequest": "Інший пристрій хоче перевірити себе з вами. Прийняти?",
   "deviceVerificationIncomingTitle": "Запит на перевірку",
   "deviceVerificationIncomingBody": "Пристрій контакту хоче пройти перевірку.",
-  "deviceVerificationOpen": "Відкрити"
+  "deviceVerificationOpen": "Відкрити",
+  "deviceVerificationExceptionTitle": "Ділитися ключами з усіма пристроями цього контакту"
 }
