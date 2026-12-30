@@ -8,6 +8,7 @@ import 'package:grid_frontend/widgets/grid/grid_button.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class LoginScreen extends StatefulWidget {
   @override
@@ -111,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
 
       // Persist the Synapse access token for session restoration
       if (client.accessToken != null) {
-        await prefs.setString('token', client.accessToken!);
+        await SessionTokenStore.writeAccessToken(client.accessToken!);
       }
 
       // Store the custom homeserver URL for restoration

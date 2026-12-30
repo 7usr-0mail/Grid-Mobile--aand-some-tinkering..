@@ -7,6 +7,7 @@ import 'package:grid_frontend/services/database_service.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:grid_frontend/utilities/utils.dart';
 import 'package:grid_frontend/services/push_notification_service.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class AuthProvider with ChangeNotifier {
   bool _isLoggedIn = false;
@@ -26,7 +27,7 @@ class AuthProvider with ChangeNotifier {
   Future<void> _loadFromPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     _isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
-    _token = prefs.getString('token');
+    _token = await SessionTokenStore.readAccessToken();
     _userId = prefs.getString('userId');
     notifyListeners();
   }
@@ -59,14 +60,14 @@ class AuthProvider with ChangeNotifier {
       // The JWT in 'loginToken' is a one-time token; the long-lived credential
       // is the Synapse access token stored here as 'token'.
       if (client.accessToken != null) {
-        await prefs.setString('token', client.accessToken!);
+        await SessionTokenStore.writeAccessToken(client.accessToken!);
       }
 
       // Only now is the session real. Storing `loginToken` before this point
       // meant a dead session still looked authenticated to every feature that
       // reads it.
       _isLoggedIn = true;
-      await prefs.setString('loginToken', jwt);
+      await SessionTokenStore.writeLoginToken(jwt);
 
       final homeserver = await client.homeserver;
       print("Logged in to: $homeserver");
@@ -109,8 +110,9 @@ class AuthProvider with ChangeNotifier {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isLoggedIn', _isLoggedIn);
-    await prefs.remove('token');
+    await prefs.remove('token'); // legacy plaintext copy, kept for safety
     await prefs.remove('loginToken');
+    await SessionTokenStore.clear();
     await prefs.remove('userId');
     await prefs.remove('custom_homeserver');
 

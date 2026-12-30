@@ -1,9 +1,9 @@
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:grid_frontend/services/secure_storage_provider.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class SubscriptionService {
   static const String _mapTokenKey = 'satellite_map_token';
@@ -12,8 +12,7 @@ class SubscriptionService {
 
   Future<bool> hasActiveSubscription() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) return false;
 
@@ -54,8 +53,7 @@ class SubscriptionService {
       }
 
       // Generate new token
-      final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) return null;
 

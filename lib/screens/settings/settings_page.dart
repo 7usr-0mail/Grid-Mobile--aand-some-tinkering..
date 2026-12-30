@@ -73,6 +73,7 @@ import '../../widgets/grid/grid_avatar.dart';
 import '../../widgets/grid/grid_button.dart';
 import '../../widgets/grid/grid_mono.dart';
 import '../../widgets/grid/grid_segmented.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class SettingsPage extends StatefulWidget {
   @override
@@ -154,7 +155,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _loadPasswordStatus() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       if (jwt == null) return;
       final status = await PasswordAuthService().status(jwt);
       if (!mounted) return;
@@ -1605,7 +1606,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
       // Get JWT token
       final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
 
       if (jwt == null) {
         throw Exception(L10n.current.settingsNoAuthToken);

@@ -37,6 +37,7 @@ import '../blocs/invitations/invitations_state.dart';
 
 import '../models/pending_message.dart';
 import '../models/sharing_preferences.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 /// Represents the current state of sync initialization
 enum SyncState {
@@ -1983,6 +1984,7 @@ class SyncManager with ChangeNotifier {
         if (!sameSession()) return;
         await prefs.remove(key);
       }
+      if (sameSession()) await SessionTokenStore.clear();
       
       // Force logout from matrix client
       if (!sameSession()) return;

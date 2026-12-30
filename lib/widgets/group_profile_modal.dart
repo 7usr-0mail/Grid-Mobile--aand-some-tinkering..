@@ -36,6 +36,7 @@ import 'package:grid_frontend/services/avatar_announcement_service.dart';
 import 'dart:io' show Platform;
 
 import '../blocs/groups/groups_state.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class GroupProfileModal extends StatefulWidget {
   final Room room;
@@ -573,7 +574,7 @@ class _GroupProfileModalState extends State<GroupProfileModal> with TickerProvid
       
       // Get JWT token
       final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) {
         throw Exception('No authentication token found');

@@ -78,6 +78,7 @@ import 'package:grid_frontend/services/push_notification_service.dart';
 import 'package:grid_frontend/services/push/notification_channels.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 
 
@@ -238,7 +239,12 @@ Future<void> _boot() async {
   final prefs = await _tryBootStep(
       'prefs', SharedPreferences.getInstance(), const Duration(seconds: 5));
   if (prefs != null) applySavedMapsUrl(prefs);
-  String? token = prefs?.getString('token');
+  await _tryBootStep(
+      'sessionMigration',
+      SessionTokenStore.migrateLegacySessionTokens(
+          client, prefs ?? await SharedPreferences.getInstance()),
+      const Duration(seconds: 20));
+  String? token = await SessionTokenStore.readAccessToken();
 
   if (token != null && token.isNotEmpty) {
     try {
