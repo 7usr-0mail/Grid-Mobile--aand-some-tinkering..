@@ -210,7 +210,7 @@ class PushNotificationService {
       await Future.delayed(const Duration(seconds: 1));
     }
     if (apnsToken != null) {
-      debugPrint('[Push] Got APNs token: ${apnsToken.substring(0, 20)}...');
+      debugPrint('[Push] Got APNs token: ${_logPrefix(apnsToken)}');
       return apnsToken;
     }
     
@@ -220,7 +220,7 @@ class PushNotificationService {
       try {
         final fcmToken = await messaging.getToken();
         if (fcmToken != null) {
-          debugPrint('[Push] Got FCM token (fallback): ${fcmToken.substring(0, 20)}...');
+          debugPrint('[Push] Got FCM token (fallback): ${_logPrefix(fcmToken)}');
           return fcmToken;
         }
       } catch (e) {
@@ -288,3 +288,7 @@ class PusherConfig {
     required this.dataUrl,
   });
 }
+
+/// First 20 characters of a token for logs. Never throws on short input.
+String _logPrefix(String token) =>
+    token.length > 20 ? '${token.substring(0, 20)}...' : '<short token>';

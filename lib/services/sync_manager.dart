@@ -224,7 +224,7 @@ class SyncManager with ChangeNotifier {
     }
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('syncSinceToken', token);
-    print('[SyncManager] Saved since token: ${token.substring(0, 20)}...');
+    print('[SyncManager] Saved since token: ${token.length > 20 ? '${token.substring(0, 20)}...' : '<short token>'}');
   }
 
   Future<void> initialize() async {

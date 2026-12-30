@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:matrix/encryption.dart';
 import 'package:matrix/matrix.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -70,7 +72,7 @@ class KeySharingPolicy {
       try {
         await device.setVerified(true, false);
       } catch (e) {
-        print('[KeySharing] could not trust device of $userId: $e');
+        debugPrint('[KeySharing] could not trust device of $userId: $e');
       }
     }
   }

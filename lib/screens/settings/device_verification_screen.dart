@@ -44,7 +44,7 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen> {
       );
       if (mounted) setState(() {});
     } catch (e) {
-      print('[DeviceVerification] start failed: $e');
+      debugPrint('[DeviceVerification] start failed: $e');
       InAppNotifier.instance.show(
         title: l10n.commonError,
         message: l10n.deviceVerificationFailed,
@@ -76,7 +76,7 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen> {
     try {
       await device.setVerified(true, false);
     } catch (e) {
-      print('[DeviceVerification] trust failed: $e');
+      debugPrint('[DeviceVerification] trust failed: $e');
       InAppNotifier.instance.show(
         title: l10n.commonError,
         variant: InAppNotificationVariant.error,
@@ -225,7 +225,7 @@ class _VerificationFlowScreenState extends State<VerificationFlowScreen> {
     try {
       await action();
     } catch (e) {
-      print('[DeviceVerification] step failed: $e');
+      debugPrint('[DeviceVerification] step failed: $e');
     }
     if (mounted) setState(() {});
   }
@@ -380,7 +380,7 @@ class _KeyShareExceptionTileState extends State<KeyShareExceptionTile> {
       }
       if (mounted) setState(() => _on = value);
     } catch (e) {
-      print('[KeySharing] toggle failed: $e');
+      debugPrint('[KeySharing] toggle failed: $e');
     }
   }
 
