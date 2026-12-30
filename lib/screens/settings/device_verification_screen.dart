@@ -166,25 +166,69 @@ class DeviceVerificationOverviewScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.deviceVerificationTitle)),
-      body: userIds.isEmpty
-          ? Center(child: Text(l10n.deviceVerificationNoDevices))
-          : ListView.builder(
-              itemCount: userIds.length,
-              itemBuilder: (context, i) {
-                final id = userIds[i];
-                return ListTile(
-                  leading: const Icon(Icons.devices_outlined),
-                  title: Text(id),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => DeviceVerificationScreen(userId: id, title: id),
-                    ),
+      body: ListView(
+        children: [
+          if (kVerifiedOnlyKeySharing) const LegacyTrustTile(),
+          if (userIds.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Center(child: Text(l10n.deviceVerificationNoDevices)),
+            )
+          else
+            for (final id in userIds)
+              ListTile(
+                leading: const Icon(Icons.devices_outlined),
+                title: Text(id),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => DeviceVerificationScreen(userId: id, title: id),
                   ),
-                );
-              },
-            ),
+                ),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Turns trust for devices from before this update on or off.
+class LegacyTrustTile extends StatefulWidget {
+  const LegacyTrustTile({super.key});
+
+  @override
+  State<LegacyTrustTile> createState() => _LegacyTrustTileState();
+}
+
+class _LegacyTrustTileState extends State<LegacyTrustTile> {
+  bool _on = true;
+
+  @override
+  void initState() {
+    super.initState();
+    KeySharingPolicy.legacyTrustEnabled().then((v) {
+      if (mounted) setState(() => _on = v);
+    });
+  }
+
+  Future<void> _toggle(bool value) async {
+    final client = Provider.of<Client>(context, listen: false);
+    try {
+      await KeySharingPolicy.setLegacyTrustEnabled(client, value);
+      if (mounted) setState(() => _on = value);
+    } catch (e) {
+      debugPrint('[KeySharing] legacy toggle failed: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      title: Text(context.l10n.deviceVerificationLegacyTitle),
+      subtitle: Text(context.l10n.deviceVerificationLegacyBody),
+      value: _on,
+      onChanged: _toggle,
     );
   }
 }

@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "確認リクエスト",
   "deviceVerificationIncomingBody": "連絡先のデバイスが確認したがっています。",
   "deviceVerificationOpen": "開く",
-  "deviceVerificationExceptionTitle": "この連絡先のすべてのデバイスと鍵を共有"
+  "deviceVerificationExceptionTitle": "この連絡先のすべてのデバイスと鍵を共有",
+  "deviceVerificationLegacyTitle": "このアップデート前のデバイスを信頼する",
+  "deviceVerificationLegacyBody": "このアップデート前から連絡先にあったデバイスは引き続き信頼されます。オフにすると、それらにも確認が必要になります。新しいデバイスは常に確認が必要です。"
 }

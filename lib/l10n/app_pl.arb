@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Prośba o weryfikację",
   "deviceVerificationIncomingBody": "Urządzenie kontaktu chce się zweryfikować.",
   "deviceVerificationOpen": "Otwórz",
-  "deviceVerificationExceptionTitle": "Udostępniaj klucze wszystkim urządzeniom tego kontaktu"
+  "deviceVerificationExceptionTitle": "Udostępniaj klucze wszystkim urządzeniom tego kontaktu",
+  "deviceVerificationLegacyTitle": "Ufaj urządzeniom sprzed tej aktualizacji",
+  "deviceVerificationLegacyBody": "Urządzenia Twoich kontaktów, które istniały przed tą aktualizacją, pozostaną zaufane. Wyłącz to, aby wymagać weryfikacji także dla nich. Nowe urządzenia zawsze wymagają weryfikacji."
 }

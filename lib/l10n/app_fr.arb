@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Demande de vérification",
   "deviceVerificationIncomingBody": "L'appareil d'un contact veut se vérifier.",
   "deviceVerificationOpen": "Ouvrir",
-  "deviceVerificationExceptionTitle": "Partager les clés avec tous ses appareils"
+  "deviceVerificationExceptionTitle": "Partager les clés avec tous ses appareils",
+  "deviceVerificationLegacyTitle": "Faire confiance aux appareils d'avant cette mise à jour",
+  "deviceVerificationLegacyBody": "Les appareils de tes contacts déjà présents avant cette mise à jour restent approuvés. Désactive cette option pour exiger aussi leur vérification. Les nouveaux appareils doivent toujours être vérifiés."
 }

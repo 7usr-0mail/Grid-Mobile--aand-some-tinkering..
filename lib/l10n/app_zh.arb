@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "验证请求",
   "deviceVerificationIncomingBody": "某位联系人的设备想进行验证。",
   "deviceVerificationOpen": "打开",
-  "deviceVerificationExceptionTitle": "与该联系人的所有设备共享密钥"
+  "deviceVerificationExceptionTitle": "与该联系人的所有设备共享密钥",
+  "deviceVerificationLegacyTitle": "信任此次更新前的设备",
+  "deviceVerificationLegacyBody": "此次更新前已存在于联系人中的设备将保持受信任。关闭此选项后，这些设备也需要验证。新设备始终需要验证。"
 }

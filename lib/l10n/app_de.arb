@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Verifizierungsanfrage",
   "deviceVerificationIncomingBody": "Das Gerät eines Kontakts möchte sich verifizieren.",
   "deviceVerificationOpen": "Öffnen",
-  "deviceVerificationExceptionTitle": "Schlüssel mit allen Geräten dieses Kontakts teilen"
+  "deviceVerificationExceptionTitle": "Schlüssel mit allen Geräten dieses Kontakts teilen",
+  "deviceVerificationLegacyTitle": "Geräte von vor diesem Update vertrauen",
+  "deviceVerificationLegacyBody": "Geräte deiner Kontakte, die es schon vor diesem Update gab, bleiben vertrauenswürdig. Schalte dies aus, um auch dafür eine Verifizierung zu verlangen. Neue Geräte müssen immer verifiziert werden."
 }

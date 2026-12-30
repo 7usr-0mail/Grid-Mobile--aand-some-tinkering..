@@ -3725,5 +3725,7 @@
   "deviceVerificationIncomingTitle": "Verification request",
   "deviceVerificationIncomingBody": "A contact's device wants to verify with you.",
   "deviceVerificationOpen": "Open",
-  "deviceVerificationExceptionTitle": "Share keys with all of their devices"
+  "deviceVerificationExceptionTitle": "Share keys with all of their devices",
+  "deviceVerificationLegacyTitle": "Trust devices from before this update",
+  "deviceVerificationLegacyBody": "Devices your contacts already had before this update stay trusted. Turn this off to require verification for them too. New devices always need verification."
 }

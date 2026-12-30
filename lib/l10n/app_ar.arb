@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "طلب تحقق",
   "deviceVerificationIncomingBody": "يريد جهاز جهة اتصال التحقق.",
   "deviceVerificationOpen": "فتح",
-  "deviceVerificationExceptionTitle": "مشاركة المفاتيح مع جميع أجهزة جهة الاتصال هذه"
+  "deviceVerificationExceptionTitle": "مشاركة المفاتيح مع جميع أجهزة جهة الاتصال هذه",
+  "deviceVerificationLegacyTitle": "الثقة بالأجهزة من قبل هذا التحديث",
+  "deviceVerificationLegacyBody": "تبقى الأجهزة التي كانت لدى جهات اتصالك قبل هذا التحديث موثوقة. أوقف هذا الخيار لطلب التحقق منها أيضًا. الأجهزة الجديدة تحتاج دائمًا إلى التحقق."
 }

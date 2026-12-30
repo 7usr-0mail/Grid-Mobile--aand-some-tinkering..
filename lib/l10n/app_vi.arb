@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Yêu cầu xác minh",
   "deviceVerificationIncomingBody": "Thiết bị của một liên hệ muốn xác minh.",
   "deviceVerificationOpen": "Mở",
-  "deviceVerificationExceptionTitle": "Chia sẻ khóa với tất cả thiết bị của liên hệ này"
+  "deviceVerificationExceptionTitle": "Chia sẻ khóa với tất cả thiết bị của liên hệ này",
+  "deviceVerificationLegacyTitle": "Tin cậy các thiết bị có trước bản cập nhật này",
+  "deviceVerificationLegacyBody": "Các thiết bị của liên hệ đã có trước bản cập nhật này vẫn được tin cậy. Tắt tùy chọn này để yêu cầu xác minh cả với các thiết bị đó. Thiết bị mới luôn cần xác minh."
 }

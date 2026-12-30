@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "확인 요청",
   "deviceVerificationIncomingBody": "연락처의 기기가 확인을 요청했습니다.",
   "deviceVerificationOpen": "열기",
-  "deviceVerificationExceptionTitle": "이 연락처의 모든 기기와 키 공유"
+  "deviceVerificationExceptionTitle": "이 연락처의 모든 기기와 키 공유",
+  "deviceVerificationLegacyTitle": "이번 업데이트 이전 기기 신뢰",
+  "deviceVerificationLegacyBody": "이번 업데이트 이전부터 연락처에 있던 기기는 계속 신뢰됩니다. 끄면 이 기기들도 인증이 필요합니다. 새 기기는 항상 인증이 필요합니다."
 }

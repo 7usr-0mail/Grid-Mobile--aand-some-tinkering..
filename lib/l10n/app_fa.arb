@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "درخواست تأیید",
   "deviceVerificationIncomingBody": "دستگاه یک مخاطب می‌خواهد تأیید کند.",
   "deviceVerificationOpen": "باز کردن",
-  "deviceVerificationExceptionTitle": "اشتراک‌گذاری کلیدها با همه دستگاه‌های این مخاطب"
+  "deviceVerificationExceptionTitle": "اشتراک‌گذاری کلیدها با همه دستگاه‌های این مخاطب",
+  "deviceVerificationLegacyTitle": "اعتماد به دستگاه‌های قبل از این به‌روزرسانی",
+  "deviceVerificationLegacyBody": "دستگاه‌های مخاطبانت که قبل از این به‌روزرسانی وجود داشتند، همچنان معتبر می‌مانند. برای الزام تأیید آن‌ها نیز این گزینه را خاموش کن. دستگاه‌های جدید همیشه به تأیید نیاز دارند."
 }

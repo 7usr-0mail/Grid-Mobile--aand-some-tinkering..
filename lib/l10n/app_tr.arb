@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Doğrulama isteği",
   "deviceVerificationIncomingBody": "Bir kişinin cihazı doğrulamak istiyor.",
   "deviceVerificationOpen": "Aç",
-  "deviceVerificationExceptionTitle": "Anahtarları bu kişinin tüm cihazlarıyla paylaş"
+  "deviceVerificationExceptionTitle": "Anahtarları bu kişinin tüm cihazlarıyla paylaş",
+  "deviceVerificationLegacyTitle": "Bu güncellemeden önceki cihazlara güven",
+  "deviceVerificationLegacyBody": "Bu güncellemeden önce kişilerinizde bulunan cihazlar güvenilir kalır. Bunlar için de doğrulama istemek için kapatın. Yeni cihazlar her zaman doğrulanmalıdır."
 }

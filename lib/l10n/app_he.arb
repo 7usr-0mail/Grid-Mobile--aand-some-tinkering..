@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "בקשת אימות",
   "deviceVerificationIncomingBody": "המכשיר של איש קשר רוצה לאמת.",
   "deviceVerificationOpen": "פתח",
-  "deviceVerificationExceptionTitle": "שיתוף מפתחות עם כל המכשירים של איש הקשר הזה"
+  "deviceVerificationExceptionTitle": "שיתוף מפתחות עם כל המכשירים של איש הקשר הזה",
+  "deviceVerificationLegacyTitle": "סמוך על מכשירים מלפני העדכון הזה",
+  "deviceVerificationLegacyBody": "מכשירים של אנשי הקשר שלך שכבר היו לפני העדכון הזה נשארים מהימנים. כבה אפשרות זו כדי לדרוש אימות גם עבורם. מכשירים חדשים תמיד דורשים אימות."
 }

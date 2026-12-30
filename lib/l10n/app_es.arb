@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Solicitud de verificación",
   "deviceVerificationIncomingBody": "El dispositivo de un contacto quiere verificarse.",
   "deviceVerificationOpen": "Abrir",
-  "deviceVerificationExceptionTitle": "Compartir claves con todos sus dispositivos"
+  "deviceVerificationExceptionTitle": "Compartir claves con todos sus dispositivos",
+  "deviceVerificationLegacyTitle": "Confiar en los dispositivos anteriores a esta actualización",
+  "deviceVerificationLegacyBody": "Los dispositivos de tus contactos que ya existían antes de esta actualización seguirán siendo de confianza. Desactívalo para exigir verificación también para ellos. Los dispositivos nuevos siempre necesitan verificación."
 }

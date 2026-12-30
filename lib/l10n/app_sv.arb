@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Verifieringsbegäran",
   "deviceVerificationIncomingBody": "En kontakts enhet vill verifiera.",
   "deviceVerificationOpen": "Öppna",
-  "deviceVerificationExceptionTitle": "Dela nycklar med alla hans eller hennes enheter"
+  "deviceVerificationExceptionTitle": "Dela nycklar med alla hans eller hennes enheter",
+  "deviceVerificationLegacyTitle": "Lita på enheter från före den här uppdateringen",
+  "deviceVerificationLegacyBody": "Dina kontakters enheter som fanns före den här uppdateringen är fortsatt betrodda. Stäng av för att kräva verifiering även för dem. Nya enheter måste alltid verifieras."
 }

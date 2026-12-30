@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "คำขอยืนยัน",
   "deviceVerificationIncomingBody": "อุปกรณ์ของผู้ติดต่อต้องการยืนยัน",
   "deviceVerificationOpen": "เปิด",
-  "deviceVerificationExceptionTitle": "แชร์คีย์กับอุปกรณ์ทั้งหมดของผู้ติดต่อนี้"
+  "deviceVerificationExceptionTitle": "แชร์คีย์กับอุปกรณ์ทั้งหมดของผู้ติดต่อนี้",
+  "deviceVerificationLegacyTitle": "เชื่อถืออุปกรณ์ที่มีก่อนการอัปเดตนี้",
+  "deviceVerificationLegacyBody": "อุปกรณ์ของผู้ติดต่อที่มีอยู่ก่อนการอัปเดตนี้จะยังคงเชื่อถือได้ ปิดตัวเลือกนี้เพื่อต้องยืนยันอุปกรณ์เหล่านั้นด้วย อุปกรณ์ใหม่ต้องยืนยันเสมอ"
 }

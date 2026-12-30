@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "सत्यापन अनुरोध",
   "deviceVerificationIncomingBody": "किसी संपर्क का डिवाइस सत्यापित होना चाहता है।",
   "deviceVerificationOpen": "खोलें",
-  "deviceVerificationExceptionTitle": "इस संपर्क के सभी डिवाइस के साथ कुंजियाँ साझा करें"
+  "deviceVerificationExceptionTitle": "इस संपर्क के सभी डिवाइस के साथ कुंजियाँ साझा करें",
+  "deviceVerificationLegacyTitle": "इस अपडेट से पहले के डिवाइस पर भरोसा करें",
+  "deviceVerificationLegacyBody": "इस अपडेट से पहले आपके संपर्कों के पास मौजूद डिवाइस भरोसेमंद बने रहेंगे। इन्हें भी सत्यापन की ज़रूरत हो, तो इसे बंद करें। नए डिवाइस के लिए हमेशा सत्यापन ज़रूरी है।"
 }

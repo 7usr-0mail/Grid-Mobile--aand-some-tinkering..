@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "驗證請求",
   "deviceVerificationIncomingBody": "某位聯絡人的裝置想要驗證。",
   "deviceVerificationOpen": "開啟",
-  "deviceVerificationExceptionTitle": "與此聯絡人的所有裝置共用金鑰"
+  "deviceVerificationExceptionTitle": "與此聯絡人的所有裝置共用金鑰",
+  "deviceVerificationLegacyTitle": "信任此次更新前的裝置",
+  "deviceVerificationLegacyBody": "此次更新前已存在於聯絡人中的裝置將保持受信任。關閉此選項後，這些裝置也需要驗證。新裝置一律需要驗證。"
 }

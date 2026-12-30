@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Richiesta di verifica",
   "deviceVerificationIncomingBody": "Il dispositivo di un contatto vuole verificarsi.",
   "deviceVerificationOpen": "Apri",
-  "deviceVerificationExceptionTitle": "Condividi le chiavi con tutti i suoi dispositivi"
+  "deviceVerificationExceptionTitle": "Condividi le chiavi con tutti i suoi dispositivi",
+  "deviceVerificationLegacyTitle": "Considera attendibili i dispositivi precedenti a questo aggiornamento",
+  "deviceVerificationLegacyBody": "I dispositivi dei tuoi contatti già presenti prima di questo aggiornamento restano attendibili. Disattiva questa opzione per richiedere la verifica anche per loro. I nuovi dispositivi richiedono sempre la verifica."
 }

@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Запрос на проверку",
   "deviceVerificationIncomingBody": "Устройство контакта хочет пройти проверку.",
   "deviceVerificationOpen": "Открыть",
-  "deviceVerificationExceptionTitle": "Делиться ключами со всеми устройствами этого контакта"
+  "deviceVerificationExceptionTitle": "Делиться ключами со всеми устройствами этого контакта",
+  "deviceVerificationLegacyTitle": "Доверять устройствам, которые были до этого обновления",
+  "deviceVerificationLegacyBody": "Устройства ваших контактов, которые были до этого обновления, остаются доверенными. Выключите, чтобы требовать проверку и для них. Новые устройства всегда нужно проверять."
 }

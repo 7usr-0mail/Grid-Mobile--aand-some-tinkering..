@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Permintaan verifikasi",
   "deviceVerificationIncomingBody": "Perangkat kontak ingin memverifikasi.",
   "deviceVerificationOpen": "Buka",
-  "deviceVerificationExceptionTitle": "Bagikan kunci dengan semua perangkat kontak ini"
+  "deviceVerificationExceptionTitle": "Bagikan kunci dengan semua perangkat kontak ini",
+  "deviceVerificationLegacyTitle": "Percayai perangkat dari sebelum pembaruan ini",
+  "deviceVerificationLegacyBody": "Perangkat kontakmu yang sudah ada sebelum pembaruan ini tetap tepercaya. Matikan ini untuk mewajibkan verifikasi juga untuk perangkat tersebut. Perangkat baru selalu perlu diverifikasi."
 }

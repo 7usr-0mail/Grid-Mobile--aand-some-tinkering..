@@ -1144,5 +1144,7 @@
   "deviceVerificationIncomingTitle": "Verificatieverzoek",
   "deviceVerificationIncomingBody": "Het apparaat van een contact wil verifiëren.",
   "deviceVerificationOpen": "Openen",
-  "deviceVerificationExceptionTitle": "Sleutels delen met alle apparaten van dit contact"
+  "deviceVerificationExceptionTitle": "Sleutels delen met alle apparaten van dit contact",
+  "deviceVerificationLegacyTitle": "Apparaten van vóór deze update vertrouwen",
+  "deviceVerificationLegacyBody": "Apparaten van je contacten die er al waren vóór deze update blijven vertrouwd. Zet dit uit om ook voor hen verificatie te vereisen. Nieuwe apparaten moeten altijd geverifieerd worden."
 }
