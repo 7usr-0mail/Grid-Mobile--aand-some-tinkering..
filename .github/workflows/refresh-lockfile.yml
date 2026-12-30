@@ -6,7 +6,7 @@ name: Refresh pubspec.lock
 on:
   push:
     branches: [arena/7a5ddabe-grid-mobile-aand-some-tinkerin]
-    paths: [pubspec.yaml]
+    paths: [pubspec.yaml, .github/workflows/refresh-lockfile.yml]
   workflow_dispatch:
 
 permissions:
