@@ -151,7 +151,8 @@ class RoomService {
   /// other side migrates theirs when they run this build.
   Future<void> relaxLegacyRoomRotation() async {
     final prefs = await SharedPreferences.getInstance();
-    const flag = 'megolm_rotation_relaxed_v1';
+    // v2: rotate the Megolm session every 3 weeks (v1 set 1 year).
+    const flag = 'megolm_rotation_3w_v2';
     if (prefs.getBool(flag) == true) return;
     for (final room in client.rooms) {
       if (room.membership != Membership.join) continue;
@@ -160,14 +161,15 @@ class RoomService {
         final enc = room.getState(EventTypes.Encryption)?.content;
         if (enc == null) continue;
         final msgs = enc['rotation_period_msgs'];
-        if (msgs is int && msgs >= 1000000000) continue;
+        final ms = enc['rotation_period_ms'];
+        if (msgs is int && msgs >= 1000000000 && ms == 1814400000) continue;
         // Without loaded power_levels the canChange guard defaults to 0 and
         // passes, then the server returns M_FORBIDDEN. Skip until it's known.
         if (room.getState(EventTypes.RoomPowerLevels) == null) continue;
         if (!room.canChangeStateEvent(EventTypes.Encryption)) continue;
         await client.setRoomStateWithKey(room.id, EventTypes.Encryption, '', {
           'algorithm': enc['algorithm'] ?? 'm.megolm.v1.aes-sha2',
-          'rotation_period_ms': 31536000000,
+          'rotation_period_ms': 1814400000, // 3 weeks
           'rotation_period_msgs': 1000000000,
         });
         print('[RoomService] Relaxed megolm rotation for ${room.id}');
@@ -293,8 +295,8 @@ class RoomService {
             type: 'm.room.encryption',
             content: {
               'algorithm': 'm.megolm.v1.aes-sha2',
-              // ~1 year / ~1B msgs: effectively never rotate
-              'rotation_period_ms': 31536000000,
+              // 3 weeks (time-based); message count set high so time governs
+              'rotation_period_ms': 1814400000, // 3 weeks
               'rotation_period_msgs': 1000000000,
             },
           ),
@@ -755,8 +757,8 @@ class RoomService {
             type: EventTypes.Encryption,
             content: {
               'algorithm': 'm.megolm.v1.aes-sha2',
-              // ~1 year / ~1B msgs: effectively never rotate
-              'rotation_period_ms': 31536000000,
+              // 3 weeks (time-based); message count set high so time governs
+              'rotation_period_ms': 1814400000, // 3 weeks
               'rotation_period_msgs': 1000000000,
             },
           ),
