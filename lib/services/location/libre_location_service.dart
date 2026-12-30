@@ -186,7 +186,7 @@ class LibreLocationService implements LocationService {
       ).timeout(const Duration(seconds: 35));
       
       final locationUpdate = _mapPositionToLocationUpdate(position);
-      print("Manual location ping completed: ${locationUpdate.latitude}, ${locationUpdate.longitude}");
+      print("Manual location ping completed");
       DebugLogService.instance.log('location', {
         'latitude': position.latitude,
         'longitude': position.longitude,

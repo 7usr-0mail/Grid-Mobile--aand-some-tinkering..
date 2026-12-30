@@ -100,7 +100,7 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       final userLocationData = await locationRepository.getLatestLocationFromHistory(event.userId);
 
       if (userLocationData != null) {
-        print("New center: ${userLocationData.position}");
+        print("New center set");
 
 
 

@@ -212,7 +212,7 @@ class PasskeyService {
     }
 
     final data = jsonDecode(response.body);
-    debugPrint('Passkey list response: ${response.body}');
+    debugPrint('Passkey list response status: ${response.statusCode}');
     final List<dynamic> passkeys = data['passkeys'] ?? [];
     return passkeys.map((p) => PasskeyInfo.fromJson(p)).toList();
   }

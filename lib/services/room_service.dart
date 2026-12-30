@@ -900,7 +900,7 @@ class RoomService {
               canShareLocation: () => sharingGuard.allows(location));
           if (eventId == null) return false;
           await _recordAgentSend(room, content, eventId);
-          print("✓ Location event sent to room $roomId: ${room.name}  $latitude, $longitude");
+          print("✓ Location event sent to room $roomId: ${room.name}");
 
           // Track the sent message
           _recentlySentMessages.putIfAbsent(roomId, () => {}).add(messageHash);

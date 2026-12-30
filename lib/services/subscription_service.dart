@@ -69,7 +69,7 @@ class SubscriptionService {
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('Map token response: $data'); // Debug log
+        print('Map token response received'); // body intentionally not logged
         final token = data['token'];
         final expiresIn = data['expires_in'] ?? 86400; // Default 24 hours
         
@@ -90,8 +90,9 @@ class SubscriptionService {
                 payload += '=';
                 break;
             }
-            final decodedPayload = json.decode(utf8.decode(base64Url.decode(payload)));
-            print('Token payload: $decodedPayload');
+            // Validate the payload is decodable JSON; contents are not logged.
+            json.decode(utf8.decode(base64Url.decode(payload)));
+            print('Token payload decoded (contents not logged)');
           } catch (e) {
             print('Error decoding token payload: $e');
           }

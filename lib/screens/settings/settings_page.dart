@@ -2184,7 +2184,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
         Navigator.pushNamedAndRemoveUntil(context, '/welcome', (route) => false);
       } else {
-        print("Failed to delete account: ${response.body}");
+        print("Failed to delete account: status ${response.statusCode}");
         InAppNotifier.instance.show(
           title: context.l10n.settingsDeleteAccountFailed,
           message: response.body,
