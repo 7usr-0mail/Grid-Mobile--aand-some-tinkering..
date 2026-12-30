@@ -155,17 +155,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       }
     }
 
-    // One-time notice after the forced sign-out (see SessionTokenStore).
-    if (prefs.getBool(SessionTokenStore.reloginNoticeFlag) ?? false) {
-      await prefs.remove(SessionTokenStore.reloginNoticeFlag);
-      InAppNotifier.instance.show(
-        title: context.l10n.sessionReloginNoticeTitle,
-        message: context.l10n.sessionReloginNoticeBody,
-        variant: InAppNotificationVariant.info,
-        duration: const Duration(seconds: 12),
-      );
-    }
-
     // If token is null or invalid, go to welcome screen
     Navigator.pushReplacementNamed(context, '/welcome');
   }
