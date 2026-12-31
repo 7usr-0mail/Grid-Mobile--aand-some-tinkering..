@@ -40,9 +40,15 @@ class SessionTokenStore {
   static Future<void> writeLoginToken(String jwt) =>
       _storage.write(key: _loginKey, value: jwt);
 
+  /// Best-effort: a secure-storage failure must never block sign-out, or the
+  /// Matrix session would stay alive after the user asked to leave.
   static Future<void> clear() async {
-    await _storage.delete(key: _accessKey);
-    await _storage.delete(key: _loginKey);
+    try {
+      await _storage.delete(key: _accessKey);
+      await _storage.delete(key: _loginKey);
+    } catch (e) {
+      print('[Session] Could not clear secure session tokens: $e');
+    }
   }
 
   /// One-time forced sign-out for installs that still have plaintext tokens.
