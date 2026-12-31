@@ -4,7 +4,7 @@
 log="$1"
 [ -f "$log" ] || exit 0
 {
-  grep -E "FAILURE|went wrong|Execution failed|Could not|Unresolved|Caused by|^e: |error|Error|ERROR|FAILED|Failed|Exception|\.dart:[0-9]+:[0-9]+" "$log" | head -60
+  grep -E "\[E\]|Expected:|Actual:|Failed assertion|EXCEPTION CAUGHT|FAILURE|went wrong|Execution failed|Could not|Unresolved|Caused by|^e: |\.dart:[0-9]+:[0-9]+: Error|[0-9]{2}:[0-9]{2} \+[0-9]+ -[1-9][0-9]*:" "$log" | head -60
   echo "--- last lines ---"
   tail -25 "$log"
 } | while IFS= read -r line; do
