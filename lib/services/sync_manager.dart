@@ -1984,7 +1984,6 @@ class SyncManager with ChangeNotifier {
         if (!sameSession()) return;
         await prefs.remove(key);
       }
-      if (sameSession()) await SessionTokenStore.clear();
       
       // Force logout from matrix client
       if (!sameSession()) return;
@@ -1998,6 +1997,9 @@ class SyncManager with ChangeNotifier {
           print("Logout error (ignored): $e");
         }
       }
+      // Secure tokens: best-effort and not awaited, so a slow or failing secure
+      // store cannot hold up sign-out.
+      if (sameSession()) unawaited(SessionTokenStore.clear());
       
       // Set authentication failed flag
       if (_disposed || generation != _authenticationGeneration) return;
