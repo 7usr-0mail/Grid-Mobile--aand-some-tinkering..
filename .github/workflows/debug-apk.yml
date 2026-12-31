@@ -63,34 +63,6 @@ jobs:
       - name: flutter pub get
         run: flutter pub get
 
-      - name: Create CI .env (same as Grid CI)
-        run: |
-          cat > .env << 'EOF_ENV'
-          MATRIX_SERVER_URL=https://matrix.mygrid.app
-          GAUTH_URL=https://gauth.mygrid.app
-          HOMESERVER=matrix.mygrid.app
-          MAPS_URL=https://map.mygrid.app/v1/protomaps.pmtiles
-          VERSION_CHECK_URL=https://version.mygrid.app
-          TURNSTILE_SITE_KEY=0x4AAAAAACuoM-Fe6MODnKzk
-          EOF_ENV
-
-      - name: Package resolution check (diagnostic)
-        run: |
-          echo "::notice::pubspec geolocator line: $(grep -n 'geolocator' pubspec.yaml | head -2 | tr '\n' ' ')"
-          echo "::notice::package_config geolocator entries: $(grep -c '\"name\": \"geolocator\"' .dart_tool/package_config.json)"
-          echo "::notice::pub deps mention: $(flutter pub deps --style=list 2>/dev/null | grep -i 'geolocator' | head -2 | tr '\n' ' ')"
-          echo "::notice::pub get exit / lock geolocator: $(grep -A1 '^  geolocator:' pubspec.lock | tr '\n' ' ')"
-
-      - name: Unit tests (same command as Grid CI, diagnostic)
-        continue-on-error: true
-        run: |
-          set +e
-          flutter test --reporter expanded > test.log 2>&1; code=$?
-          bash .github/scripts/annotate-log.sh test.log
-          tail -40 test.log
-          echo "::notice::flutter test exit code: $code"
-          exit 0
-
       - name: Build debug APK
         run: |
           set +e
@@ -104,9 +76,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-logs
-          path: |
-            build.log
-            test.log
+          path: build.log
           if-no-files-found: ignore
           retention-days: 7
 
