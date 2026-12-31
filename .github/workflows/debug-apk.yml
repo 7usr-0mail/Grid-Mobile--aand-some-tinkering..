@@ -57,6 +57,9 @@ jobs:
         run: |
           printf 'keyAlias=debug\nkeyPassword=debug\nstoreFile=/tmp/debug.jks\nstorePassword=debug\n' > android/local.properties
 
+      - name: Accept Android SDK licences
+        run: yes | flutter doctor --android-licenses > /dev/null 2>&1 || true
+
       - name: flutter pub get
         run: flutter pub get
 
