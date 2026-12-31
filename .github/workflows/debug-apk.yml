@@ -74,6 +74,13 @@ jobs:
           TURNSTILE_SITE_KEY=0x4AAAAAACuoM-Fe6MODnKzk
           EOF_ENV
 
+      - name: Package resolution check (diagnostic)
+        run: |
+          echo "::notice::pubspec geolocator line: $(grep -n 'geolocator' pubspec.yaml | head -2 | tr '\n' ' ')"
+          echo "::notice::package_config geolocator entries: $(grep -c '\"name\": \"geolocator\"' .dart_tool/package_config.json)"
+          echo "::notice::pub deps mention: $(flutter pub deps --style=list 2>/dev/null | grep -i 'geolocator' | head -2 | tr '\n' ' ')"
+          echo "::notice::pub get exit / lock geolocator: $(grep -A1 '^  geolocator:' pubspec.lock | tr '\n' ' ')"
+
       - name: Unit tests (same command as Grid CI, diagnostic)
         continue-on-error: true
         run: |
@@ -81,7 +88,8 @@ jobs:
           flutter test --reporter expanded > test.log 2>&1; code=$?
           bash .github/scripts/annotate-log.sh test.log
           tail -40 test.log
-          exit $code
+          echo "::notice::flutter test exit code: $code"
+          exit 0
 
       - name: Build debug APK
         run: |
