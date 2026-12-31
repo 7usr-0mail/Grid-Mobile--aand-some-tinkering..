@@ -1606,6 +1606,7 @@ class _SettingsPageState extends State<SettingsPage> {
       final encrypted = encrypter.encryptBytes(imageBytes, iv: iv);
 
       // Get JWT token
+      final prefs = await SharedPreferences.getInstance();
       final jwt = await SessionTokenStore.readLoginToken();
 
       if (jwt == null) {

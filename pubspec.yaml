@@ -30,6 +30,13 @@ dependencies:
   random_avatar: any # or the latest version on Pub
   url_launcher: ^6.3.0
   http: ^1.2.2
+  # Imported directly by the app. These were only reachable through the map
+  # packages removed in 9c1a818, so they are declared explicitly (same versions as before).
+  geolocator: ^13.0.2
+  http_parser: ^4.1.1
+  in_app_purchase_storekit: ^0.4.3
+  path: ^1.9.1
+  uuid: ^4.5.1
   lottie: ^3.1.2
   sleek_circular_slider: ^2.0.1
   flutter_slidable: ^3.1.1
@@ -80,14 +87,6 @@ flutter_native_splash:
   ios: true
   android: true
   fullscreen: true
-
-  # Imported directly by the app. These were only reachable through the map
-  # packages removed in 9c1a818, so they are declared explicitly (same versions as before).
-  geolocator: ^13.0.2
-  http_parser: ^4.1.1
-  in_app_purchase_storekit: ^0.4.3
-  path: ^1.9.1
-  uuid: ^4.5.1
 
 dev_dependencies:
   flutter_test:
