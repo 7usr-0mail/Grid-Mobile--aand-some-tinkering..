@@ -60,6 +60,17 @@ jobs:
       - name: flutter pub get
         run: flutter pub get
 
+      - name: Create CI .env (same as Grid CI)
+        run: |
+          cat > .env << 'EOF_ENV'
+          MATRIX_SERVER_URL=https://matrix.mygrid.app
+          GAUTH_URL=https://gauth.mygrid.app
+          HOMESERVER=matrix.mygrid.app
+          MAPS_URL=https://map.mygrid.app/v1/protomaps.pmtiles
+          VERSION_CHECK_URL=https://version.mygrid.app
+          TURNSTILE_SITE_KEY=0x4AAAAAACuoM-Fe6MODnKzk
+          EOF_ENV
+
       - name: Unit tests (same command as Grid CI, diagnostic)
         continue-on-error: true
         run: |
