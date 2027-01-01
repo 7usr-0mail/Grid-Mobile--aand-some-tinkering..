@@ -142,9 +142,7 @@ class PushNotificationService {
       ),
     );
 
-    final pushkeyPreview = config.pushkey.length > 20
-        ? '${config.pushkey.substring(0, 20)}...'
-        : config.pushkey;
+    const pushkeyPreview = '<redacted>';
     debugPrint(
       '[Push] About to post pusher: '
       'appId=${config.appId}, '
@@ -161,9 +159,7 @@ class PushNotificationService {
       debugPrint('[Push] Synapse returned ${pushers.length} pushers');
 
       for (final existing in pushers) {
-        final existingPreview = existing.pushkey.length > 20
-            ? '${existing.pushkey.substring(0, 20)}...'
-            : existing.pushkey;
+        const existingPreview = '<redacted>';
         debugPrint(
           '[Push] Existing pusher: '
           'appId=${existing.appId}, '
@@ -290,5 +286,5 @@ class PusherConfig {
 }
 
 /// First 20 characters of a token for logs. Never throws on short input.
-String _logPrefix(String token) =>
-    token.length > 20 ? '${token.substring(0, 20)}...' : '<short token>';
+/// Device tokens are credentials; logs only show that one exists.
+String _logPrefix(String token) => token.isEmpty ? '<empty>' : '<redacted>';
