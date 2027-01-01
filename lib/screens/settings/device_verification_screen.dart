@@ -29,7 +29,7 @@ class _DeviceVerificationScreenState extends State<DeviceVerificationScreen> {
 
   String _status(DeviceKeys device, AppLocalizations l10n) {
     if (device.blocked) return l10n.deviceVerificationStatusBlocked;
-    if (device.verified) return l10n.deviceVerificationStatusVerified;
+    if (device.directVerified) return l10n.deviceVerificationStatusVerified;
     return l10n.deviceVerificationStatusUnverified;
   }
 
