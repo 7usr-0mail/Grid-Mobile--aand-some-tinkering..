@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:matrix/matrix.dart';
 import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
 
+import 'package:grid_frontend/l10n/l10n.dart';
 import 'package:grid_frontend/services/database_service.dart';
 import 'package:grid_frontend/services/backwards_compatibility_service.dart';
 import 'package:grid_frontend/services/android_background_task.dart';
