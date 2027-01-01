@@ -257,6 +257,10 @@ Future<void> _boot() async {
       SessionTokenStore.migrateLegacySessionTokens(
           client, prefs ?? await SharedPreferences.getInstance()),
       const Duration(seconds: 20));
+  await _tryBootStep(
+      'pendingTokenClear',
+      SessionTokenStore.retryPendingClear(),
+      const Duration(seconds: 10));
   String? token = await SessionTokenStore.readAccessToken();
 
   if (token != null && token.isNotEmpty) {

@@ -27,6 +27,9 @@ class SessionTokenStore {
   /// Set when a legacy session was signed out; the logged-out start (AppInitializer)
   /// shows a one-time notice and clears it.
   static const String reloginNoticeFlag = 'session_relogin_notice_pending';
+  /// Set when a sign-out could not delete the secure tokens. Cleared once a
+  /// delete succeeds, or when a new sign-in overwrites the tokens. Retried on launch.
+  static const String pendingClearFlag = 'session_tokens_pending_clear';
 
   static final FlutterSecureStorage _storage = SecureStorageProvider.instance();
 
@@ -34,20 +37,53 @@ class SessionTokenStore {
 
   static Future<String?> readLoginToken() => _storage.read(key: _loginKey);
 
-  static Future<void> writeAccessToken(String token) =>
-      _storage.write(key: _accessKey, value: token);
+  // A new sign-in overwrites the same keys, so any pending delete must no longer
+  // run: it would remove the fresh tokens.
+  static Future<void> writeAccessToken(String token) async {
+    await _storage.write(key: _accessKey, value: token);
+    await _setPendingClear(false);
+  }
 
-  static Future<void> writeLoginToken(String jwt) =>
-      _storage.write(key: _loginKey, value: jwt);
+  static Future<void> writeLoginToken(String jwt) async {
+    await _storage.write(key: _loginKey, value: jwt);
+    await _setPendingClear(false);
+  }
 
   /// Best-effort: a secure-storage failure must never block sign-out, or the
-  /// Matrix session would stay alive after the user asked to leave.
+  /// Matrix session would stay alive after the user asked to leave. A failed
+  /// delete is recorded so [retryPendingClear] removes the tokens on next launch.
   static Future<void> clear() async {
     try {
       await _storage.delete(key: _accessKey);
       await _storage.delete(key: _loginKey);
+      await _setPendingClear(false);
     } catch (e) {
-      print('[Session] Could not clear secure session tokens: $e');
+      print('[Session] Could not clear secure session tokens; will retry on next launch: $e');
+      await _setPendingClear(true);
+    }
+  }
+
+  /// Runs on launch. Retries a sign-out whose token delete failed earlier.
+  static Future<void> retryPendingClear() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!(prefs.getBool(pendingClearFlag) ?? false)) return;
+      await clear();
+    } catch (e) {
+      print('[Session] Pending token clear check failed: $e');
+    }
+  }
+
+  static Future<void> _setPendingClear(bool pending) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (pending) {
+        await prefs.setBool(pendingClearFlag, true);
+      } else {
+        await prefs.remove(pendingClearFlag);
+      }
+    } catch (e) {
+      print('[Session] Could not record pending token clear: $e');
     }
   }
 
