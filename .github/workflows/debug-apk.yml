@@ -6,6 +6,9 @@ name: Debug APK (test build)
 on:
   push:
     branches: [arena/7a5ddabe-grid-mobile-aand-some-tinkerin]
+  # Also on PRs into main, so PR authors see annotated build and test failures.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
