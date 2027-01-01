@@ -142,9 +142,7 @@ class PushNotificationService {
       ),
     );
 
-    final pushkeyPreview = config.pushkey.length > 20
-        ? '${config.pushkey.substring(0, 20)}...'
-        : config.pushkey;
+    const pushkeyPreview = '<redacted>';
     debugPrint(
       '[Push] About to post pusher: '
       'appId=${config.appId}, '
@@ -161,9 +159,7 @@ class PushNotificationService {
       debugPrint('[Push] Synapse returned ${pushers.length} pushers');
 
       for (final existing in pushers) {
-        final existingPreview = existing.pushkey.length > 20
-            ? '${existing.pushkey.substring(0, 20)}...'
-            : existing.pushkey;
+        const existingPreview = '<redacted>';
         debugPrint(
           '[Push] Existing pusher: '
           'appId=${existing.appId}, '
@@ -210,7 +206,7 @@ class PushNotificationService {
       await Future.delayed(const Duration(seconds: 1));
     }
     if (apnsToken != null) {
-      debugPrint('[Push] Got APNs token: ${apnsToken.substring(0, 20)}...');
+      debugPrint('[Push] Got APNs token: ${_logPrefix(apnsToken)}');
       return apnsToken;
     }
     
@@ -220,7 +216,7 @@ class PushNotificationService {
       try {
         final fcmToken = await messaging.getToken();
         if (fcmToken != null) {
-          debugPrint('[Push] Got FCM token (fallback): ${fcmToken.substring(0, 20)}...');
+          debugPrint('[Push] Got FCM token (fallback): ${_logPrefix(fcmToken)}');
           return fcmToken;
         }
       } catch (e) {
@@ -288,3 +284,7 @@ class PusherConfig {
     required this.dataUrl,
   });
 }
+
+/// First 20 characters of a token for logs. Never throws on short input.
+/// Device tokens are credentials; logs only show that one exists.
+String _logPrefix(String token) => token.isEmpty ? '<empty>' : '<redacted>';

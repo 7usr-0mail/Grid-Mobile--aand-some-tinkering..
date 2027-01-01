@@ -39,6 +39,8 @@ import '../screens/map/grid_map_style.dart';
 import '../models/sharing_window.dart';
 import '../models/sharing_preferences.dart';
 import '../repositories/sharing_preferences_repository.dart';
+import 'package:grid_frontend/screens/settings/device_verification_screen.dart';
+import 'package:grid_frontend/services/key_sharing_policy.dart';
 
 /// Contact profile modal. Redesigned per §5.9 of the design handoff:
 /// 280pt map hero, identity row overlapping the hero, status pill strip,
@@ -1807,10 +1809,38 @@ class _ContactProfileModalState extends State<ContactProfileModal> {
                         child: CircularProgressIndicator(color: context.gridColors.mint),
                       ),
                     )
-                  : _buildDeviceKeysList(),
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildDeviceKeysList(),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: _openDeviceVerification,
+                          icon: const Icon(Icons.verified_user_outlined, size: 18),
+                          label: Text(context.l10n.deviceVerificationVerifyButton),
+                        ),
+                        if (kVerifiedOnlyKeySharing)
+                          KeyShareExceptionTile(userId: widget.contact.userId),
+                      ],
+                    ),
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  void _openDeviceVerification() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DeviceVerificationScreen(
+          userId: widget.contact.userId,
+          title: widget.contact.displayName.isNotEmpty
+              ? widget.contact.displayName
+              : widget.contact.userId,
+        ),
       ),
     );
   }

@@ -36,6 +36,7 @@ import 'package:grid_frontend/services/avatar_announcement_service.dart';
 import 'dart:io' show Platform;
 
 import '../blocs/groups/groups_state.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class GroupProfileModal extends StatefulWidget {
   final Room room;
@@ -573,7 +574,7 @@ class _GroupProfileModalState extends State<GroupProfileModal> with TickerProvid
       
       // Get JWT token
       final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) {
         throw Exception('No authentication token found');
@@ -662,8 +663,8 @@ class _GroupProfileModalState extends State<GroupProfileModal> with TickerProvid
         print('[Group Avatar Upload] Announcement sent');
       } else {
         print('[Group Avatar Upload R2] Failed with status ${response.statusCode}');
-        print('[Group Avatar Upload R2] Response body: ${response.body}');
-        throw Exception('Upload failed with status ${response.statusCode}: ${response.body}');
+        print('[Group Avatar Upload R2] Response status: ${response.statusCode}');
+        throw Exception('Upload failed with status ${response.statusCode}');
       }
     } catch (e) {
       print('[Group Avatar Upload R2] Error: $e');

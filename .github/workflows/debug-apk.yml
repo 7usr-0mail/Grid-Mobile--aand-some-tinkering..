@@ -1,0 +1,90 @@
+name: Debug APK (test build)
+
+# Builds an installable debug APK for testing on a phone, with no signing keys
+# and no PC needed. Download the APK from this run's "Artifacts" section.
+# Push notifications are disabled in this build (placeholder Firebase config).
+on:
+  push:
+    branches: [arena/7a5ddabe-grid-mobile-aand-some-tinkerin]
+  # Also on PRs into main, so PR authors see annotated build and test failures.
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.5'
+          channel: stable
+          cache: true
+
+      - name: Placeholder Firebase config (not in repo)
+        run: |
+          cat > android/app/google-services.json << 'EOF_JSON'
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "grid-debug-placeholder",
+              "storage_bucket": "grid-debug-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                  "android_client_info": { "package_name": "app.mygrid.grid" }
+                },
+                "oauth_client": [],
+                "api_key": [{ "current_key": "debug-placeholder" }],
+                "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF_JSON
+
+      - name: Local properties (Gradle reads signing fields even for debug)
+        run: |
+          printf 'keyAlias=debug\nkeyPassword=debug\nstoreFile=/tmp/debug.jks\nstorePassword=debug\n' > android/local.properties
+
+      - name: Accept Android SDK licences
+        run: yes | flutter doctor --android-licenses > /dev/null 2>&1 || true
+
+      - name: flutter pub get
+        run: flutter pub get
+
+      - name: Build debug APK
+        run: |
+          set +e
+          flutter build apk --debug > build.log 2>&1; code=$?
+          bash .github/scripts/annotate-log.sh build.log
+          tail -60 build.log
+          exit $code
+
+      - name: Keep logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grid-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14

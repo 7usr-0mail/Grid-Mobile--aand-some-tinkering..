@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart' as sqflite;
 import 'package:path/path.dart' as path;
 import 'package:matrix/matrix.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class BackwardsCompatibilityService {
   final UserRepository _userRepository;
@@ -71,7 +72,7 @@ class BackwardsCompatibilityService {
     final hiveDirExists = await Directory(oldHivePath).exists();
 
     // Check if there's an existing token (which would be from olm)
-    final hasOldToken = prefs.getString('token') != null;
+    final hasOldToken = (await SessionTokenStore.readAccessToken()) != null;
 
     // Need migration if:
     // 1. Old Hive database exists OR

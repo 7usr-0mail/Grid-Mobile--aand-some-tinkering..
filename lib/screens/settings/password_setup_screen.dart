@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:grid_frontend/l10n/l10n.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:grid_frontend/services/in_app_notifier.dart';
 import 'package:grid_frontend/services/password_auth_service.dart';
@@ -9,6 +8,7 @@ import 'package:grid_frontend/styles/grid_colors.dart';
 import 'package:grid_frontend/styles/tokens.dart';
 import 'package:grid_frontend/utilities/utils.dart';
 import 'package:grid_frontend/widgets/grid/grid_button.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 /// Set or change the account password.
 ///
@@ -68,8 +68,7 @@ class _PasswordSetupScreenState extends State<PasswordSetupScreen> {
   }
 
   Future<String?> _getJwt() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('loginToken');
+    return SessionTokenStore.readLoginToken();
   }
 
   Future<void> _loadStatus() async {

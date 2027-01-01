@@ -9,10 +9,10 @@ import 'package:matrix/matrix.dart';
 import 'package:flutter/material.dart';
 import 'package:grid_frontend/l10n/l10n.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'in_app_notifier.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class AppleSubscriptionService {
   static const String satelliteMonthlyId = 'app.mygrid.grid_satellite_monthly';
@@ -104,8 +104,7 @@ class AppleSubscriptionService {
     // Get UUID from backend
     String? userUuid;
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) {
         throw Exception('Not authenticated');

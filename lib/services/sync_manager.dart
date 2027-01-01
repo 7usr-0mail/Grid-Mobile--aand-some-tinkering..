@@ -37,6 +37,7 @@ import '../blocs/invitations/invitations_state.dart';
 
 import '../models/pending_message.dart';
 import '../models/sharing_preferences.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 /// Represents the current state of sync initialization
 enum SyncState {
@@ -212,7 +213,7 @@ class SyncManager with ChangeNotifier {
   Future<void> _loadSinceToken() async {
     final prefs = await SharedPreferences.getInstance();
     _sinceToken = prefs.getString('syncSinceToken');
-    print('[SyncManager] Loaded since token: $_sinceToken');
+    print('[SyncManager] Loaded since token: ${_sinceToken == null ? 'none' : 'present'}');
   }
 
   Future<void> _saveSinceToken(String token) async {
@@ -223,7 +224,7 @@ class SyncManager with ChangeNotifier {
     }
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('syncSinceToken', token);
-    print('[SyncManager] Saved since token: ${token.substring(0, 20)}...');
+    print('[SyncManager] Saved since token (value not logged)');
   }
 
   Future<void> initialize() async {
@@ -1996,6 +1997,9 @@ class SyncManager with ChangeNotifier {
           print("Logout error (ignored): $e");
         }
       }
+      // Secure tokens: best-effort and not awaited, so a slow or failing secure
+      // store cannot hold up sign-out.
+      if (sameSession()) unawaited(SessionTokenStore.clear());
       
       // Set authentication failed flag
       if (_disposed || generation != _authenticationGeneration) return;

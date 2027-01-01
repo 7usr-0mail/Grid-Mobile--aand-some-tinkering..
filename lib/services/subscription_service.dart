@@ -1,9 +1,9 @@
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:grid_frontend/services/secure_storage_provider.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class SubscriptionService {
   static const String _mapTokenKey = 'satellite_map_token';
@@ -12,8 +12,7 @@ class SubscriptionService {
 
   Future<bool> hasActiveSubscription() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) return false;
 
@@ -54,8 +53,7 @@ class SubscriptionService {
       }
 
       // Generate new token
-      final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) return null;
 
@@ -69,7 +67,7 @@ class SubscriptionService {
 
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
-        print('Map token response: $data'); // Debug log
+        print('Map token response received'); // body intentionally not logged
         final token = data['token'];
         final expiresIn = data['expires_in'] ?? 86400; // Default 24 hours
         
@@ -90,8 +88,9 @@ class SubscriptionService {
                 payload += '=';
                 break;
             }
-            final decodedPayload = json.decode(utf8.decode(base64Url.decode(payload)));
-            print('Token payload: $decodedPayload');
+            // Validate the payload is decodable JSON; contents are not logged.
+            json.decode(utf8.decode(base64Url.decode(payload)));
+            print('Token payload decoded (contents not logged)');
           } catch (e) {
             print('Error decoding token payload: $e');
           }

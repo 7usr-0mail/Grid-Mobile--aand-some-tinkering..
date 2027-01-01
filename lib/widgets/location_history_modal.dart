@@ -440,7 +440,7 @@ class _LocationHistoryModalState extends State<LocationHistoryModal> {
 
   void _moveCamera(LatLng target, double zoom) {
     if (!isFiniteLatLng(target.latitude, target.longitude)) {
-      debugPrint('[History] Skipping moveCamera — invalid coords: ${target.latitude},${target.longitude}');
+      debugPrint('[History] Skipping moveCamera — invalid coords (redacted)');
       return;
     }
     final controller = _mapController;

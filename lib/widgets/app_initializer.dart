@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:grid_frontend/l10n/l10n.dart';
 import 'package:matrix/matrix.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../services/in_app_notifier.dart';
+import '../services/session_token_store.dart';
 import '../screens/onboarding/welcome_screen.dart';
 import '../screens/settings/account_deletion_screen.dart';
 import '../services/account_deletion_service.dart';
@@ -95,7 +98,24 @@ class _AppInitializerState extends State<AppInitializer>
         ),
       );
     } else {
-      // User not logged in, go directly to welcome screen (no custom splash)
+      // User not logged in, go directly to welcome screen (no custom splash).
+      // One-time notice after a forced sign-out (see SessionTokenStore).
+      final l10n = context.l10n;
+      final prefs = await SharedPreferences.getInstance();
+      final showReloginNotice =
+          prefs.getBool(SessionTokenStore.reloginNoticeFlag) ?? false;
+      if (!mounted) return;
+      if (showReloginNotice) {
+        // Consume only once the notice is about to be shown, so an unmount
+        // above cannot swallow it.
+        await prefs.remove(SessionTokenStore.reloginNoticeFlag);
+        InAppNotifier.instance.show(
+          title: l10n.sessionReloginNoticeTitle,
+          message: l10n.sessionReloginNoticeBody,
+          variant: InAppNotificationVariant.info,
+          duration: const Duration(seconds: 12),
+        );
+      }
       Navigator.pushReplacement(
         context,
         PageRouteBuilder(

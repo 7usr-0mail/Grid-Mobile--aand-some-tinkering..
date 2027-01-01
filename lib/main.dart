@@ -2,18 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'styles/tokens.dart';
 import 'styles/grid_colors.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:matrix/matrix.dart';
 import 'package:flutter_vodozemac/flutter_vodozemac.dart' as vod;
 
+import 'package:grid_frontend/l10n/l10n.dart';
 import 'package:grid_frontend/services/database_service.dart';
 import 'package:grid_frontend/services/backwards_compatibility_service.dart';
 import 'package:grid_frontend/services/android_background_task.dart';
@@ -47,9 +46,7 @@ import 'package:grid_frontend/services/log_stream_service.dart';
 import 'package:grid_frontend/services/theme_controller.dart';
 import 'package:grid_frontend/services/units_controller.dart';
 import 'package:grid_frontend/services/locale_controller.dart';
-import 'package:grid_frontend/l10n/l10n.dart';
 
-import 'screens/onboarding/splash_screen.dart';
 import 'screens/onboarding/welcome_screen.dart';
 import 'screens/onboarding/server_select_screen.dart';
 import 'widgets/app_initializer.dart';
@@ -78,6 +75,12 @@ import 'package:grid_frontend/services/push_notification_service.dart';
 import 'package:grid_frontend/services/push/notification_channels.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
+import 'package:matrix/encryption.dart';
+import 'package:grid_frontend/services/device_verification_service.dart';
+import 'package:grid_frontend/services/root_navigator.dart';
+import 'package:grid_frontend/services/key_sharing_policy.dart';
+import 'package:grid_frontend/config/app_config.dart';
 
 
 
@@ -142,7 +145,7 @@ Future<void> _boot() async {
   }
 
   // Load .env file
-  await _tryBootStep('dotenv', dotenv.load(fileName: ".env"), const Duration(seconds: 5));
+  await _tryBootStep('dotenv', Future<void>.microtask(loadAppConfig), const Duration(seconds: 5));
 
   // Initialize DatabaseService
   final databaseService = DatabaseService();
@@ -175,15 +178,19 @@ Future<void> _boot() async {
     database: database,
     httpClient: MatrixHttpClient(),
     importantStateEvents: {agentRoomEvent},
+    // Emoji (SAS) verification is what lets users trust a device before it
+    // receives room keys. Without this set, verification is unavailable.
+    verificationMethods: {KeyVerificationMethod.emoji},
     nativeImplementations: NativeImplementationsIsolate(
       compute,
       vodozemacInit: () => vod.init(),
     ),
-    // Share encryption keys with all devices, not just cross-verified ones
-    // This ensures location sharing works without requiring device verification
-    shareKeysWith: ShareKeysWith.all,
+    // Room keys go to verified devices only while kVerifiedOnlyKeySharing is on,
+    // otherwise to every device (see KeySharingPolicy).
+    shareKeysWith: KeySharingPolicy.shareKeysWith(),
   );
   await client.init().timeout(const Duration(seconds: 30));
+  DeviceVerificationService.instance.start(client);
 
   // Forward room keys unless the requester has positively left / been banned.
   // Fail-open: Grid rooms only carry current location (no history worth
@@ -191,6 +198,13 @@ Future<void> _boot() async {
   client.onRoomKeyRequest.stream.listen((request) async {
     final room = request.room;
     final requestingUserId = request.requestingDevice.userId;
+    if (kVerifiedOnlyKeySharing) {
+      final exempt = await KeySharingPolicy.exceptions();
+      if (!KeySharingPolicy.allowsKeyForward(request.requestingDevice, exempt)) {
+        Logs().w('[KeyForward] Refusing unverified device of $requestingUserId');
+        return;
+      }
+    }
     try {
       Membership? membership = room
           .getState(EventTypes.RoomMember, requestingUserId)
@@ -238,7 +252,16 @@ Future<void> _boot() async {
   final prefs = await _tryBootStep(
       'prefs', SharedPreferences.getInstance(), const Duration(seconds: 5));
   if (prefs != null) applySavedMapsUrl(prefs);
-  String? token = prefs?.getString('token');
+  await _tryBootStep(
+      'sessionMigration',
+      SessionTokenStore.migrateLegacySessionTokens(
+          client, prefs ?? await SharedPreferences.getInstance()),
+      const Duration(seconds: 20));
+  await _tryBootStep(
+      'pendingTokenClear',
+      SessionTokenStore.retryPendingClear(),
+      const Duration(seconds: 10));
+  String? token = await SessionTokenStore.readAccessToken();
 
   if (token != null && token.isNotEmpty) {
     try {
@@ -247,9 +270,12 @@ Future<void> _boot() async {
       if (client.isLogged()) {
         final pushService = PushNotificationService(client: client);
         // Network call — never allowed to block first frame.
+        // Must outlast PushNotificationService's own APNs/FCM wait (up to ~40s)
+        // plus the iOS permission prompt. This runs unawaited, so it never
+        // delays the first frame.
         unawaited(pushService
             .register()
-            .timeout(const Duration(seconds: 15))
+            .timeout(const Duration(seconds: 90))
             .catchError((e) => debugPrint('[Push] register failed: $e')));
       }
     } catch (e) {
@@ -508,6 +534,7 @@ Future<void> _boot() async {
         child: AnimatedBuilder(
           animation: Listenable.merge([ThemeController.instance, LocaleController.instance]),
           builder: (context, _) => MaterialApp(
+            navigatorKey: rootNavigatorKey,
             title: 'Grid',
             locale: LocaleController.instance.selected,
             localizationsDelegates: AppLocalizations.localizationsDelegates,

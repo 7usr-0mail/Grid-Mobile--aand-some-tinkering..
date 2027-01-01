@@ -69,6 +69,8 @@ import 'grid_map_style.dart';
 import 'maplibre_camera_facade.dart';
 import 'marker_projection.dart';
 import 'package:grid_frontend/l10n/l10n.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
+import 'package:grid_frontend/config/app_config.dart';
 
 // Helper class to return both zoom and center point
 class MapZoomResult {
@@ -285,7 +287,7 @@ class _MapTabState extends State<MapTab>
       }
 
       // Check if user has any passkeys
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       if (jwt == null) return;
 
       final passkeyService = PasskeyService();
@@ -888,7 +890,7 @@ class _MapTabState extends State<MapTab>
       // Ensure dotenv is loaded before proceeding.
       if (dotenv.env.isEmpty) {
         try {
-          await dotenv.load(fileName: ".env");
+          loadAppConfig();
         } catch (e) {}
       }
 

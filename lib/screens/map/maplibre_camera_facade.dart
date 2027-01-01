@@ -93,7 +93,7 @@ class MaplibreCameraFacade {
   /// Snap to a position (no animation). Mirrors `MapController.move`.
   void move(LatLng center, double zoom) {
     if (!isFiniteLatLng(center.latitude, center.longitude)) {
-      debugPrint('[Camera] Skipping move — invalid coords: ${center.latitude},${center.longitude}');
+      debugPrint('[Camera] Skipping move — invalid coords (redacted)');
       return;
     }
     if (!_safeToMove) {

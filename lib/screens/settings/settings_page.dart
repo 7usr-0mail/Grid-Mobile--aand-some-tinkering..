@@ -73,6 +73,8 @@ import '../../widgets/grid/grid_avatar.dart';
 import '../../widgets/grid/grid_button.dart';
 import '../../widgets/grid/grid_mono.dart';
 import '../../widgets/grid/grid_segmented.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
+import 'package:grid_frontend/screens/settings/device_verification_screen.dart';
 
 class SettingsPage extends StatefulWidget {
   @override
@@ -154,7 +156,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _loadPasswordStatus() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       if (jwt == null) return;
       final status = await PasswordAuthService().status(jwt);
       if (!mounted) return;
@@ -1604,8 +1606,7 @@ class _SettingsPageState extends State<SettingsPage> {
       final encrypted = encrypter.encryptBytes(imageBytes, iv: iv);
 
       // Get JWT token
-      final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
 
       if (jwt == null) {
         throw Exception(L10n.current.settingsNoAuthToken);
@@ -1665,7 +1666,8 @@ class _SettingsPageState extends State<SettingsPage> {
           value: json.encode(avatarData),
         );
 
-        // Also store in Shar edPreferences for quick access
+        // Also store in SharedPreferences for quick access
+        final prefs = await SharedPreferences.getInstance();
         await prefs.setString('avatar_uri', cdnUrl);
         await prefs.setBool('avatar_is_matrix', false);
 
@@ -1702,7 +1704,7 @@ class _SettingsPageState extends State<SettingsPage> {
         final avatarService = AvatarAnnouncementService(client);
         await avatarService.broadcastProfPicToAllRooms();
       } else {
-        throw Exception(L10n.current.settingsUploadFailed(response.body));
+        throw Exception(L10n.current.settingsUploadFailed('HTTP ${response.statusCode}'));
       }
     } catch (e) {
       // Close loading dialog if still open
@@ -2184,10 +2186,10 @@ class _SettingsPageState extends State<SettingsPage> {
 
         Navigator.pushNamedAndRemoveUntil(context, '/welcome', (route) => false);
       } else {
-        print("Failed to delete account: ${response.body}");
+        print("Failed to delete account: status ${response.statusCode}");
         InAppNotifier.instance.show(
           title: context.l10n.settingsDeleteAccountFailed,
-          message: response.body,
+          message: 'HTTP ${response.statusCode}',
           variant: InAppNotificationVariant.error,
         );
       }
@@ -2439,6 +2441,13 @@ class _SettingsPageState extends State<SettingsPage> {
                   colorScheme: colorScheme,
                   mono: true,
                 ),
+                _buildSettingsDivider(),
+                _buildMenuOption(
+                  icon: Icons.verified_user_outlined,
+                  title: context.l10n.deviceVerificationSettingsTile,
+                  onTap: _openDeviceVerification,
+                  colorScheme: colorScheme,
+                ),
               ],
             ),
 
@@ -2554,6 +2563,13 @@ class _SettingsPageState extends State<SettingsPage> {
           ],
         ),
       ),
+    );
+  }
+
+  void _openDeviceVerification() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const DeviceVerificationOverviewScreen()),
     );
   }
 

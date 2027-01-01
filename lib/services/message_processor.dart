@@ -236,10 +236,10 @@ class MessageProcessor {
     final locationData = messageParser.parseLocationMessage(messageData);
     if (locationData != null) {
       if (!isFiniteLatLng(locationData.latitude, locationData.longitude)) {
-        print('[Location Processing] Dropping invalid coords from $sender: ${locationData.latitude}, ${locationData.longitude}');
+        print('[Location Processing] Dropping invalid coords from $sender');
         return;
       }
-      print('[Location Processing] Found location message from $sender at ${locationData.latitude}, ${locationData.longitude}');
+      print('[Location Processing] Found location message from $sender');
       final userLocation = UserLocation(
         userId: sender,
         latitude: locationData.latitude,

@@ -5,12 +5,12 @@ import 'package:matrix/matrix.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'dart:io';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../services/apple_subscription_service.dart';
 import '../../services/in_app_notifier.dart';
+import 'package:grid_frontend/services/session_token_store.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   @override
@@ -48,8 +48,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     });
 
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final jwt = prefs.getString('loginToken');
+      final jwt = await SessionTokenStore.readLoginToken();
       
       if (jwt == null) {
         setState(() {

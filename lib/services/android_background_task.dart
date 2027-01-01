@@ -18,6 +18,7 @@ import 'package:grid_frontend/repositories/sharing_preferences_repository.dart';
 import 'package:grid_frontend/repositories/user_keys_repository.dart';
 import 'package:grid_frontend/services/user_service.dart';
 import 'package:grid_frontend/services/vod_init_error.dart';
+import 'package:grid_frontend/services/key_sharing_policy.dart';
 
 // Static cache to reuse Matrix client across headless task invocations
 // This prevents expensive reinitialization on every location update
@@ -229,7 +230,7 @@ Future<void> _processBackgroundLocationBody(
           compute,
           vodozemacInit: () => _ensureVodInitialized(),
         ),
-        shareKeysWith: ShareKeysWith.all,
+        shareKeysWith: KeySharingPolicy.shareKeysWith(),
       );
       await _cachedClient!.init();
       _cachedClient!.backgroundSync = false;
