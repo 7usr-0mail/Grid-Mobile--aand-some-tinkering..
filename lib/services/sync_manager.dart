@@ -213,7 +213,7 @@ class SyncManager with ChangeNotifier {
   Future<void> _loadSinceToken() async {
     final prefs = await SharedPreferences.getInstance();
     _sinceToken = prefs.getString('syncSinceToken');
-    print('[SyncManager] Loaded since token: $_sinceToken');
+    print('[SyncManager] Loaded since token: ${_sinceToken == null ? 'none' : 'present'}');
   }
 
   Future<void> _saveSinceToken(String token) async {
