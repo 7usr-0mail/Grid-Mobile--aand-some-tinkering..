@@ -104,11 +104,11 @@ class _AppInitializerState extends State<AppInitializer>
       final prefs = await SharedPreferences.getInstance();
       final showReloginNotice =
           prefs.getBool(SessionTokenStore.reloginNoticeFlag) ?? false;
-      if (showReloginNotice) {
-        await prefs.remove(SessionTokenStore.reloginNoticeFlag);
-      }
       if (!mounted) return;
       if (showReloginNotice) {
+        // Consume only once the notice is about to be shown, so an unmount
+        // above cannot swallow it.
+        await prefs.remove(SessionTokenStore.reloginNoticeFlag);
         InAppNotifier.instance.show(
           title: l10n.sessionReloginNoticeTitle,
           message: l10n.sessionReloginNoticeBody,
