@@ -7,7 +7,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'styles/tokens.dart';
 import 'styles/grid_colors.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:matrix/matrix.dart';
@@ -46,7 +45,6 @@ import 'package:grid_frontend/services/log_stream_service.dart';
 import 'package:grid_frontend/services/theme_controller.dart';
 import 'package:grid_frontend/services/units_controller.dart';
 import 'package:grid_frontend/services/locale_controller.dart';
-import 'package:grid_frontend/l10n/l10n.dart';
 
 import 'screens/onboarding/welcome_screen.dart';
 import 'screens/onboarding/server_select_screen.dart';
