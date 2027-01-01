@@ -30,8 +30,10 @@ dependencies:
   random_avatar: any # or the latest version on Pub
   url_launcher: ^6.3.0
   http: ^1.2.2
-  # Imported directly by the app. These were only reachable through the map
-  # packages removed in 9c1a818, so they are declared explicitly (same versions as before).
+  # Imported directly by the app. They were previously pulled in only
+  # transitively through the map packages removed in 9c1a818, so they are now
+  # declared explicitly. Constraints may resolve newer than the transitive
+  # versions did; pubspec.lock is the source of truth.
   geolocator: ^13.0.2
   http_parser: ^4.1.1
   in_app_purchase_storekit: ^0.4.3
