@@ -1606,7 +1606,6 @@ class _SettingsPageState extends State<SettingsPage> {
       final encrypted = encrypter.encryptBytes(imageBytes, iv: iv);
 
       // Get JWT token
-      final prefs = await SharedPreferences.getInstance();
       final jwt = await SessionTokenStore.readLoginToken();
 
       if (jwt == null) {
@@ -1667,7 +1666,8 @@ class _SettingsPageState extends State<SettingsPage> {
           value: json.encode(avatarData),
         );
 
-        // Also store in Shar edPreferences for quick access
+        // Also store in SharedPreferences for quick access
+        final prefs = await SharedPreferences.getInstance();
         await prefs.setString('avatar_uri', cdnUrl);
         await prefs.setBool('avatar_is_matrix', false);
 
